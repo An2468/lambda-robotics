@@ -11,6 +11,20 @@ window.LAMBDA_CONFIG = {
   instagram: '#', // Replace with Instagram profile URL
   tiktok: '#', // Replace with TikTok profile URL
   inquiryEndpoint: '', // Optional: HTTPS endpoint accepting POST JSON; leave blank for email-draft fallback
+
+  // ---- Team grants -------------------------------------------------------
+  // Where grant applications are delivered. Paste a Formspree endpoint here
+  // (formspree.io -> new form -> copy the URL). Until it is filled in, the
+  // form tells applicants it is not accepting entries yet rather than
+  // pretending to send. A grant application is far too long to fall back to
+  // a mailto: draft the way the sponsor form does.
+  grantEndpoint: '',
+  grants: {
+    open: true,            // false closes applications and hides the form
+    deadline: '2027-01-31',// shown on the page and used to auto-close
+    decisionBy: '2027-02-14',
+    typical: '3,000,000 VND'  // the headline figure; edit per season
+  },
   newsletterEndpoint: '', // Optional: HTTPS endpoint accepting POST JSON
   robotImage: '', // Optional path such as assets/robot.webp. Empty keeps 3D placeholder cube.
   teamPhoto: '', // Optional team image

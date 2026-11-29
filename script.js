@@ -228,7 +228,9 @@ if(extrasEl&&(cfg.extras||[]).length)
 const mobile=$('#mobileMenu'),menuBtn=$('#menuButton');
 if(mobile&&menuBtn){menuBtn.addEventListener('click',()=>{mobile.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(mobile.classList.contains('open')))});
  mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobile.classList.remove('open')));}
-const instagram=$('#insta'),tiktok=$('#tiktok');if(cfg.instagram&&cfg.instagram!=='#')instagram.href=cfg.instagram;else instagram.addEventListener('click',e=>{e.preventDefault();alert(T('js.instaMissing','Add your Instagram URL in config.js'))});if(cfg.tiktok&&cfg.tiktok!=='#')tiktok.href=cfg.tiktok;else tiktok.addEventListener('click',e=>{e.preventDefault();alert(T('js.tiktokMissing','Add your TikTok URL in config.js'))});
+const instagram=$('#insta'),tiktok=$('#tiktok');
+if(instagram){if(cfg.instagram&&cfg.instagram!=='#')instagram.href=cfg.instagram;else instagram.addEventListener('click',e=>{e.preventDefault();alert(T('js.instaMissing','Add your Instagram URL in config.js'))});}
+if(tiktok){if(cfg.tiktok&&cfg.tiktok!=='#')tiktok.href=cfg.tiktok;else tiktok.addEventListener('click',e=>{e.preventDefault();alert(T('js.tiktokMissing','Add your TikTok URL in config.js'))});}
 // Canvas-free CSS 3D model. A real robot photograph can replace the first cube.
 // Measure each drawn path so the stroke animation draws at a consistent rate.
 const draft=$('#heroDraft');
@@ -296,9 +298,9 @@ if(modal){
  window.openPartnerModal=openModal;
 }
 
-const sponsorForm=$('#sponsorForm');sponsorForm.addEventListener('submit',async e=>{e.preventDefault();if(!sponsorForm.reportValidity())return;const data=Object.fromEntries(new FormData(sponsorForm));data.team='Lambda FTC 36789';delete data.consent;const status=$('#formStatus');status.textContent=T('js.preparing','Preparing inquiry…');if(cfg.inquiryEndpoint){try{const res=await fetch(cfg.inquiryEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw Error('Submission failed');status.textContent=T('js.sent','Your inquiry was submitted. Thank you for contacting Lambda!');sponsorForm.reset()}catch(err){status.textContent=T('js.failed','Submission failed. Please try again or contact us by email.')}}else{const recipient=(cfg.email||'').includes('REPLACE_')?'':cfg.email;const subject=encodeURIComponent(T('js.mailSubject','Lambda Robotics — Sponsorship Inquiry'));const body=encodeURIComponent(T('js.mailBody','Company/contact: {company}\nType: {support}\nTier: {tier}\nContact email: {email}\n\nPlease contact me to discuss sponsoring Lambda Robotics FTC #36789.',data));const mail=`mailto:${recipient}?subject=${subject}&body=${body}`;window.location.href=mail;status.textContent=recipient?T('js.draft','Email draft opened. Please send it from your email app.'):T('js.draftNoTo','Email draft opened. Enter Lambda’s team email as the recipient before sending.');setTimeout(()=>{const m=$('#contact');if(m&&m.classList.contains('open'))m.querySelector('.modal-x').click()},1800)}});
+const sponsorForm=$('#sponsorForm');if(sponsorForm)sponsorForm.addEventListener('submit',async e=>{e.preventDefault();if(!sponsorForm.reportValidity())return;const data=Object.fromEntries(new FormData(sponsorForm));data.team='Lambda FTC 36789';delete data.consent;const status=$('#formStatus');status.textContent=T('js.preparing','Preparing inquiry…');if(cfg.inquiryEndpoint){try{const res=await fetch(cfg.inquiryEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!res.ok)throw Error('Submission failed');status.textContent=T('js.sent','Your inquiry was submitted. Thank you for contacting Lambda!');sponsorForm.reset()}catch(err){status.textContent=T('js.failed','Submission failed. Please try again or contact us by email.')}}else{const recipient=(cfg.email||'').includes('REPLACE_')?'':cfg.email;const subject=encodeURIComponent(T('js.mailSubject','Lambda Robotics — Sponsorship Inquiry'));const body=encodeURIComponent(T('js.mailBody','Company/contact: {company}\nType: {support}\nTier: {tier}\nContact email: {email}\n\nPlease contact me to discuss sponsoring Lambda Robotics FTC #36789.',data));const mail=`mailto:${recipient}?subject=${subject}&body=${body}`;window.location.href=mail;status.textContent=recipient?T('js.draft','Email draft opened. Please send it from your email app.'):T('js.draftNoTo','Email draft opened. Enter Lambda’s team email as the recipient before sending.');setTimeout(()=>{const m=$('#contact');if(m&&m.classList.contains('open'))m.querySelector('.modal-x').click()},1800)}});
 const newsForm=$('#newsletterForm');
-if(newsForm)newsForm.addEventListener('submit',async e=>{e.preventDefault();const email=$('#newsletterEmail').value.trim(),status=$('#newsletterStatus');if(!email)return;if(cfg.newsletterEndpoint){try{const res=await fetch(cfg.newsletterEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});if(!res.ok)throw Error();status.textContent=T('js.subOk','Subscription request received.');newsForm.reset()}catch{status.textContent=T('js.subFail','Could not subscribe right now. Please try again later.')}}else{status.textContent=T('js.subSoon','Newsletter subscription will be available soon. Add a newsletter endpoint in config.js.')}});
+if(newsForm)newsForm.addEventListener('submit',async e=>{e.preventDefault();const emailEl=$('#newsletterEmail'),status=$('#newsletterStatus');if(!emailEl||!status)return;const email=emailEl.value.trim();if(!email)return;if(cfg.newsletterEndpoint){try{const res=await fetch(cfg.newsletterEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});if(!res.ok)throw Error();status.textContent=T('js.subOk','Subscription request received.');newsForm.reset()}catch{status.textContent=T('js.subFail','Could not subscribe right now. Please try again later.')}}else{status.textContent=T('js.subSoon','Newsletter subscription will be available soon. Add a newsletter endpoint in config.js.')}});
 })();
 
 
@@ -666,4 +668,176 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
  rail.addEventListener('pointercancel',release);
  // a drag that happens to end on a card must not also open the lightbox
  rail.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+})();
+
+// Team grants: the five-step application other FIRST teams fill in. Guarded on
+// #grantForm, so the other two pages skip the whole block.
+(function grantForm(){
+ const form=document.querySelector('#grantForm');
+ if(!form)return;
+ const cfg=window.LAMBDA_CONFIG||{},g=cfg.grants||{};
+ const T=window.LAMBDA_T||((k,f)=>f);
+ const $=s=>document.querySelector(s);
+ const steps=[...form.querySelectorAll('.gstep')];
+ const bars=[...form.querySelectorAll('.g-prog i')];
+ const back=$('#gBack'),next=$('#gNext'),send=$('#gSend');
+ const status=$('#gStatus'),stepNum=$('#gStepNum'),stepName=$('#gStepName');
+ const names=['gr.s1','gr.s2','gr.s3','gr.s4','gr.s5'];
+ const fallbackNames=['YOUR TEAM','WHO WE TALK TO','WHAT YOU NEED','YOUR STORY','REVIEW'];
+ const KEY='lambda-grant-draft';
+ let at=0;
+
+ // ---- is the programme actually taking applications ----
+ const past=g.deadline&&new Date(g.deadline+'T23:59:59')<new Date();
+ const live=!!cfg.grantEndpoint;
+ const open=g.open!==false&&!past;
+ const dl=$('#grDeadline'),mx=$('#grMax'),label=$('#grStatusLabel');
+ if(dl&&g.deadline)dl.textContent=new Date(g.deadline+'T00:00:00')
+   .toLocaleDateString(document.documentElement.lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+ if(mx)mx.textContent=g.typical||'—';
+ if(!open&&label){label.textContent=T('gr.mClosed','APPLICATIONS CLOSED');label.closest('.ghero-meta').classList.add('closed')}
+ else if(!live&&label){label.textContent=T('gr.mSoon','OPENING SOON');label.closest('.ghero-meta').classList.add('closed')}
+
+ if(!open){
+  form.innerHTML='<div class="g-done"><h3>'+T('gr.closedH','Applications are closed.')+'</h3><p>'+
+   T('gr.closedP','This season’s round has finished. Check back next season, or write to us and we will tell you when the next one opens.')+'</p></div>';
+  return;
+ }
+ if(!live&&send)send.textContent=T('gr.preview','PREVIEW — NOT SENDING');
+
+ // ---- character counters ----
+ form.querySelectorAll('[data-count]').forEach(el=>{
+  const out=el.nextElementSibling;
+  const max=+el.dataset.count;
+  const tick=()=>{out.textContent=el.value.length+' / '+max;out.classList.toggle('over',el.value.length>=max)};
+  el.addEventListener('input',tick);tick();
+ });
+
+ // ---- draft, kept in this browser only ----
+ const save=()=>{
+  const o={};
+  form.querySelectorAll('input,select,textarea').forEach(el=>{
+   if(!el.name)return;
+   if(el.type==='checkbox'){(o[el.name]=o[el.name]||[]).push(el.checked?el.value||'on':null)}
+   else o[el.name]=el.value;
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+ };
+ const restore=()=>{
+  let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!o)return;
+  const seen={};
+  form.querySelectorAll('input,select,textarea').forEach(el=>{
+   if(!el.name||o[el.name]===undefined)return;
+   if(el.type==='checkbox'){const i=seen[el.name]=(seen[el.name]??-1)+1;el.checked=!!(o[el.name]||[])[i]}
+   else el.value=o[el.name];
+  });
+  form.querySelectorAll('[data-count]').forEach(el=>el.dispatchEvent(new Event('input')));
+ };
+ restore();
+ form.addEventListener('input',save);
+ form.addEventListener('change',save);
+
+ // ---- step machine ----
+ function show(i){
+  at=Math.max(0,Math.min(steps.length-1,i));
+  steps.forEach((s,n)=>s.classList.toggle('is-on',n===at));
+  bars.forEach((b,n)=>b.classList.toggle('done',n<=at));
+  stepNum.textContent=String(at+1).padStart(2,'0');
+  stepName.textContent=T(names[at],fallbackNames[at]);
+  back.hidden=at===0;
+  next.hidden=at===steps.length-1;
+  send.hidden=at!==steps.length-1;
+  status.textContent='';status.className='g-status';
+  if(at===steps.length-1)review();
+  const top=form.getBoundingClientRect().top+scrollY-100;
+  scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }
+ function valid(){
+  const step=steps[at];
+  const fields=[...step.querySelectorAll('input,select,textarea')];
+  fields.forEach(f=>f.removeAttribute('aria-invalid'));
+  // the needs checkboxes are a group: one tick anywhere satisfies them
+  const needs=[...step.querySelectorAll('input[name="needs"]')];
+  if(needs.length&&!needs.some(n=>n.checked)){
+   status.textContent=T('gr.vNeeds','Pick at least one thing the grant would cover.');
+   status.className='g-status bad';needs[0].focus();return false;
+  }
+  const bad=fields.find(f=>!f.checkValidity());
+  if(bad){
+   bad.setAttribute('aria-invalid','true');
+   status.textContent=bad.validity.valueMissing
+    ? T('gr.vMissing','Something above is still empty.')
+    : T('gr.vBad','Something above needs a second look.');
+   status.className='g-status bad';
+   bad.focus();return false;
+  }
+  return true;
+ }
+ next.addEventListener('click',()=>{if(valid())show(at+1)});
+ back.addEventListener('click',()=>show(at-1));
+
+ // ---- review ----
+ function review(){
+  const dlist=$('#gReview');dlist.innerHTML='';
+  const row=(k,v)=>{
+   const d=document.createElement('div');
+   d.innerHTML='<dt></dt><dd></dd>';
+   d.querySelector('dt').textContent=k;
+   const dd=d.querySelector('dd');
+   if(v){dd.textContent=v}else{dd.textContent=T('gr.blank','— not answered');dd.className='empty'}
+   dlist.appendChild(d);
+  };
+  steps.slice(0,4).forEach(step=>{
+   const done=new Set();
+   step.querySelectorAll('input,select,textarea').forEach(el=>{
+    if(!el.name||done.has(el.name))return;
+    done.add(el.name);
+    if(el.type==='checkbox'){
+     const picks=[...step.querySelectorAll(`input[name="${el.name}"]`)]
+      .filter(c=>c.checked).map(c=>c.nextElementSibling?c.nextElementSibling.textContent.trim():c.value);
+     if(el.name.startsWith('agree'))return;         // the ticks are not worth re-reading
+     row(T('gr.needs','WHAT WOULD THE GRANT COVER?'),picks.join(', '));
+     return;
+    }
+    const lab=form.querySelector(`label[for="${el.id}"]`);
+    row(lab?lab.textContent.replace(/\s*\(.*\)$/,'').trim():el.name,el.value.trim());
+   });
+  });
+ }
+
+ // ---- send ----
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!valid())return;
+  const data={};
+  form.querySelectorAll('input,select,textarea').forEach(el=>{
+   if(!el.name)return;
+   if(el.type==='checkbox'){if(el.checked)(data[el.name]=[].concat(data[el.name]||[])).push(el.value||'yes')}
+   else data[el.name]=el.value.trim();
+  });
+  data.needs=[].concat(data.needs||[]).join(', ');
+  data._subject='Lambda grant application — '+(data.program||'')+' '+(data.teamNumber||'');
+  if(!live){
+   status.textContent=T('gr.previewMsg','Preview only: no endpoint set in config.js, so nothing was sent.');
+   status.className='g-status bad';
+   return;
+  }
+  send.disabled=true;
+  status.textContent=T('gr.sending','Sending…');status.className='g-status';
+  try{
+   const res=await fetch(cfg.grantEndpoint,{method:'POST',
+     headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+   if(!res.ok)throw Error('bad status');
+   try{localStorage.removeItem(KEY)}catch(e){}
+   form.innerHTML='<div class="g-done"><h3>'+T('gr.sentH','That is in.')+'</h3><p>'+
+    T('gr.sentP','We read every application. You will hear from us either way, at the email you gave us.')+'</p></div>';
+  }catch(err){
+   send.disabled=false;
+   status.textContent=T('gr.failed','That did not send. Try again, or email us and we will take it that way.');
+   status.className='g-status bad';
+  }
+ });
+
+ show(0);
 })();

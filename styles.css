@@ -163,11 +163,19 @@ html{scroll-padding-top:78px}
 .mobile-menu a:hover{background:#ffffff0d}
 .mobile-menu .mm-out{border:1px solid #ffffff24;margin-top:10px}
 
-@media(max-width:900px){
+/* a fourth top-level item (GRANTS) pushed the bar's requirement past 900:
+   it overflowed by 27px in Vietnamese at 920 and by 14px in English at 910.
+   The sheet's own styles come along, since the older 900px block that
+   defines them no longer covers the 900-980 band. */
+@media(max-width:980px){
  .navlinks{display:none}
  .menu-toggle{display:block}
  .navright{margin-left:auto;border-left:0;padding-left:0}
- .mobile-menu{top:64px;left:0;right:0;gap:3px;padding:16px;border-radius:0;border-left:0;border-right:0}
+ .mobile-menu{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;
+  gap:3px;padding:16px;background:#1a1c20;z-index:59;border:1px solid #ffffff33;
+  border-radius:0;border-left:0;border-right:0;
+  transform:translateY(-15px);opacity:0;pointer-events:none;transition:.25s}
+ .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
 }
 @media(max-width:700px){.logo-tag{display:none}}
 @media(max-width:620px){.nav{height:58px;padding:0 12px 0 14px}.nav .navright .pill{padding:10px 13px;font-size:9px}.mobile-menu{top:58px}}
@@ -782,3 +790,108 @@ html[lang="vi"] .wipe>span{padding-top:.04em}
 @media(prefers-reduced-motion:reduce){
  .reel-card,.reel-card figcaption{transition:none}
 }
+
+/* ---------- TEAM GRANTS ----------
+   Lambda funding other teams. Reuses the build page's .gal section rhythm so
+   the third page needs no new section system, and adds only what the form
+   itself needs. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.ghero{background:#07080a;color:#f3f5f7;padding:150px max(5%,calc((100vw - 1500px)/2)) 90px;border-bottom:1px solid #ffffff12}
+.ghero-title{font-size:clamp(52px,9vw,138px);font-weight:500;line-height:.88;letter-spacing:-.06em;margin:22px 0 0}
+.ghero-lead{max-width:580px;margin:30px 0 0;font-size:17px;line-height:1.55;color:#9aa1ad}
+.ghero-meta{display:flex;flex-wrap:wrap;gap:46px;margin-top:52px;padding-top:26px;border-top:1px solid #ffffff14}
+.ghero-meta div{display:flex;flex-direction:column;gap:5px}
+.ghero-meta b{font:12px var(--mono);letter-spacing:.13em;color:#f1f3f6;font-weight:500}
+.ghero-meta span{font-size:12px;color:#737a86}
+.ghero-meta i{font-style:normal;color:#aeb5c0}
+.ghero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:44px;padding:16px 28px;border-radius:999px;
+ background:#f1f3f6;color:#0a0b0d;font:11px var(--mono);letter-spacing:.14em;transition:background .25s,transform .25s}
+.ghero-cta:hover{background:var(--glow);transform:translateY(-2px)}
+.ghero-meta.closed b#grStatusLabel{color:#e0a37a}
+
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:28px;margin-top:40px}
+.gcol b{display:block;font:10px var(--mono);letter-spacing:.14em;color:#eef1f5;padding-bottom:12px;border-bottom:1px solid #ffffff1c}
+.gcol p{margin:13px 0 0;font-size:13.5px;line-height:1.6;color:#848b97}
+.gnot{margin-top:38px;font-size:12.5px;line-height:1.6;color:#6c737e;max-width:640px}
+.glist{list-style:none;margin:36px 0 0;padding:0;max-width:720px}
+.glist li{position:relative;padding:16px 0 16px 28px;border-top:1px solid #ffffff14;font-size:14px;line-height:1.6;color:#aab1bc}
+.glist li:before{content:'\2197';position:absolute;left:0;top:16px;color:#5d646f}
+
+/* ---- the form ---- */
+.gform{margin-top:40px;max-width:720px}
+.g-prog{display:flex;gap:6px;margin-bottom:20px}
+.g-prog i{flex:1;height:2px;background:#ffffff1c;transition:background .4s}
+.g-prog i.done{background:var(--glow)}
+.g-stepline{font:10px var(--mono);letter-spacing:.15em;color:#6f7682;margin:0 0 26px}
+.g-stepline span:last-child{color:#dfe3e9;margin-left:10px}
+
+.gstep{display:none;border:0;padding:0;margin:0;min-width:0}
+.gstep.is-on{display:block}
+.gform label{display:block;margin:24px 0 9px;font:10px var(--mono);letter-spacing:.13em;color:#aeb4be}
+.gform label em{font-style:normal;color:#656c77;letter-spacing:.08em}
+.gform .g-hint{margin:-4px 0 10px;font-size:12.5px;line-height:1.5;color:#6f7682}
+.gform input[type=text],.gform input[type=email],.gform input[type=url],.gform input[type=number],
+.gform select,.gform textarea{
+ width:100%;padding:13px 14px;background:#0d0f13;border:1px solid #ffffff1f;border-radius:6px;
+ color:#eef1f5;font:14px var(--font);outline-offset:2px;transition:border-color .25s,background .25s}
+.gform textarea{resize:vertical;line-height:1.55}
+.gform input:focus,.gform select:focus,.gform textarea:focus{border-color:var(--glow);background:#10131a}
+.gform input[aria-invalid="true"],.gform textarea[aria-invalid="true"],.gform select[aria-invalid="true"]{border-color:#d98a6a}
+.g-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g-two label{margin-top:24px}
+.g-count{display:block;margin-top:6px;font:9px var(--mono);letter-spacing:.1em;color:#5d646f;text-align:right}
+.g-count.over{color:#d98a6a}
+.g-note{margin:26px 0 0;padding:14px 16px;border-left:2px solid #ffffff26;background:#ffffff08;
+ font-size:12.5px;line-height:1.6;color:#8b929d}
+
+.g-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:4px}
+.g-checks label,.g-agree label{display:flex;align-items:flex-start;gap:10px;margin:0;padding:13px 14px;
+ border:1px solid #ffffff17;border-radius:7px;background:#0b0d11;cursor:pointer;
+ font:12px var(--font);letter-spacing:normal;color:#b9bfc8;text-transform:none;line-height:1.5;transition:border-color .2s,background .2s}
+.g-checks label:hover,.g-agree label:hover{border-color:#ffffff35;background:#0f1218}
+.g-checks input,.g-agree input{margin:1px 0 0;flex:0 0 auto;accent-color:var(--glow)}
+.g-agree{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.g-agree label em{color:#656c77}
+
+.g-review{margin:28px 0 0;padding:0;border-top:1px solid #ffffff14}
+.g-review div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:13px 0;border-bottom:1px solid #ffffff0f}
+.g-review dt{font:9px var(--mono);letter-spacing:.13em;color:#6f7682;padding-top:2px}
+.g-review dd{margin:0;font-size:13.5px;line-height:1.55;color:#dfe3e9;white-space:pre-wrap;overflow-wrap:anywhere}
+.g-review dd.empty{color:#5d646f}
+
+.g-actions{display:flex;gap:12px;margin-top:34px}
+.g-actions button{padding:14px 24px;border-radius:999px;font:10px var(--mono);letter-spacing:.14em;
+ border:1px solid #ffffff26;background:none;color:#dde1e7;transition:background .25s,border-color .25s,color .25s}
+.g-actions button:hover{background:#ffffff12;border-color:#ffffff55;color:#fff}
+.g-next,.g-send{background:#f1f3f6;border-color:#f1f3f6;color:#0a0b0d}
+.g-next:hover,.g-send:hover{background:var(--glow);border-color:var(--glow);color:#0a0b0d}
+.g-actions button[hidden]{display:none}
+.g-actions button:disabled{opacity:.5;pointer-events:none}
+.g-status{margin:18px 0 0;font:11px var(--mono);letter-spacing:.1em;min-height:17px;color:#aeb4be}
+.g-status.bad{color:#d98a6a}
+.g-status.good{color:#9fd4b0}
+.g-saved{margin:10px 0 0;font-size:11.5px;color:#5d646f}
+
+.g-done{margin-top:40px;padding:38px 32px;border:1px solid #ffffff1f;border-radius:12px;background:#0b0e13;max-width:720px}
+.g-done h3{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.05em}
+.g-done p{margin:16px 0 0;font-size:14px;line-height:1.65;color:#8f96a1;max-width:520px}
+
+.gfaq{margin-top:34px;max-width:760px}
+.gfaq details{border-top:1px solid #ffffff14}
+.gfaq details:last-child{border-bottom:1px solid #ffffff14}
+.gfaq summary{padding:18px 0;cursor:pointer;font-size:14.5px;color:#dfe3e9;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.gfaq summary::-webkit-details-marker{display:none}
+.gfaq summary:after{content:'+';color:#6f7682;font:14px var(--mono)}
+.gfaq details[open] summary:after{content:'\2013'}
+.gfaq p{margin:0 0 20px;font-size:13.5px;line-height:1.65;color:#878e9a;max-width:620px}
+
+@media(max-width:700px){
+ .ghero{padding-top:118px;padding-bottom:64px}
+ .ghero-meta{gap:26px}
+ .g-two{grid-template-columns:1fr;gap:0}
+ .g-review div{grid-template-columns:1fr;gap:5px}
+ .g-actions{flex-wrap:wrap}
+ .g-actions button{flex:1 0 auto}
+}
+@media(prefers-reduced-motion:reduce){.g-prog i,.ghero-cta,.gform input,.gform select,.gform textarea{transition:none}}

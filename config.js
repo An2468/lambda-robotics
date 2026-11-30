@@ -19,6 +19,11 @@ window.LAMBDA_CONFIG = {
   // pretending to send. A grant application is far too long to fall back to
   // a mailto: draft the way the sponsor form does.
   grantEndpoint: '',
+
+  // Or, for Web3Forms, paste only the access key here and leave
+  // grantEndpoint empty. Get one at web3forms.com: it is emailed to you,
+  // no password to set.
+  grantKey: '9028a941-2632-459c-9eda-817c97719bad',
   grants: {
     open: true,            // false closes applications and hides the form
     deadline: '2027-01-31',// shown on the page and used to auto-close

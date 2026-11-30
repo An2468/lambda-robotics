@@ -689,7 +689,10 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
 
  // ---- is the programme actually taking applications ----
  const past=g.deadline&&new Date(g.deadline+'T23:59:59')<new Date();
- const live=!!cfg.grantEndpoint;
+ // Two backends work here. Formspree: paste the form URL into grantEndpoint.
+ // Web3Forms: paste the access key into grantKey and leave grantEndpoint
+ // empty, since its submit URL is the same for everyone.
+ const live=!!(cfg.grantEndpoint||cfg.grantKey);
  const open=g.open!==false&&!past;
  const dl=$('#grDeadline'),mx=$('#grMax'),label=$('#grStatusLabel');
  if(dl&&g.deadline)dl.textContent=new Date(g.deadline+'T00:00:00')
@@ -817,7 +820,10 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
    else data[el.name]=el.value.trim();
   });
   data.needs=[].concat(data.needs||[]).join(', ');
-  data._subject='Lambda grant application — '+(data.program||'')+' '+(data.teamNumber||'');
+  const subject='Lambda grant application — '+(data.teamName||'')+' #'+(data.teamNumber||'');
+  data._subject=subject;   // Formspree
+  data.subject=subject;    // Web3Forms
+  if(cfg.grantKey)data.access_key=cfg.grantKey;
   if(!live){
    status.textContent=T('gr.previewMsg','Preview only: no endpoint set in config.js, so nothing was sent.');
    status.className='g-status bad';
@@ -826,7 +832,7 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
   send.disabled=true;
   status.textContent=T('gr.sending','Sending…');status.className='g-status';
   try{
-   const res=await fetch(cfg.grantEndpoint,{method:'POST',
+   const res=await fetch(cfg.grantEndpoint||'https://api.web3forms.com/submit',{method:'POST',
      headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
    if(!res.ok)throw Error('bad status');
    try{localStorage.removeItem(KEY)}catch(e){}

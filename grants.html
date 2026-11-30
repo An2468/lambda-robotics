@@ -41,22 +41,21 @@
  <p class="g-stepline"><span id="gStepNum">01</span> / 05 <span id="gStepName" data-i18n="gr.s1">YOUR TEAM</span></p>
 
  <fieldset class="gstep is-on" data-step="1"><legend class="sr-only" data-i18n="gr.s1">YOUR TEAM</legend>
-  <label for="program" data-i18n="gr.program">PROGRAMME</label>
-  <select id="program" name="program" required><option value="FTC">FIRST Tech Challenge</option><option value="FLL">FIRST LEGO League</option><option value="FRC">FIRST Robotics Competition</option><option value="Other" data-i18n="gr.other">Other</option></select>
   <div class="g-two">
-   <div><label for="teamNumber" data-i18n="gr.teamNumber">TEAM NUMBER</label><input id="teamNumber" name="teamNumber" type="text" maxlength="12" required/></div>
    <div><label for="teamName" data-i18n="gr.teamName">TEAM NAME</label><input id="teamName" name="teamName" type="text" maxlength="90" required/></div>
+   <div><label for="teamNumber" data-i18n="gr.teamNumber">TEAM NUMBER</label><input id="teamNumber" name="teamNumber" type="text" maxlength="12" required/></div>
   </div>
+  <label for="teamType" data-i18n="gr.teamType">ROOKIE OR VETERAN?</label>
+  <select id="teamType" name="teamType" required>
+   <option value="rookie" data-i18n="gr.rookie">Rookie team, first year in FTC</option>
+   <option value="veteran" data-i18n="gr.veteran">Veteran team, one season or more</option>
+  </select>
+  <label for="org" data-i18n="gr.org">SCHOOL OR ORGANISATION</label>
+  <input id="org" name="org" type="text" maxlength="120" placeholder="School name, or independent club" data-i18n-attr="placeholder:gr.orgh" required/>
   <div class="g-two">
-   <div><label for="city" data-i18n="gr.city">CITY</label><input id="city" name="city" type="text" maxlength="60" required/></div>
-   <div><label for="country" data-i18n="gr.country">COUNTRY</label><input id="country" name="country" type="text" maxlength="60" value="Vietnam" required/></div>
+   <div><label for="province" data-i18n="gr.province">PROVINCE OR CITY</label><input id="province" name="province" type="text" maxlength="60" required/></div>
+   <div><label for="members" data-i18n="gr.members">PEOPLE ON THE TEAM</label><input id="members" name="members" type="number" min="1" max="99" required/></div>
   </div>
-  <div class="g-two">
-   <div><label for="rookieYear" data-i18n="gr.rookieYear">FIRST SEASON</label><input id="rookieYear" name="rookieYear" type="number" min="2000" max="2030" required/></div>
-   <div><label for="students" data-i18n="gr.students">STUDENTS ON THE TEAM</label><input id="students" name="students" type="number" min="1" max="99" required/></div>
-  </div>
-  <label for="basedAt" data-i18n="gr.basedAt">HOW IS THE TEAM SET UP?</label>
-  <select id="basedAt" name="basedAt" required><option value="independent" data-i18n="gr.b1">Independent / community team</option><option value="school-no-funding" data-i18n="gr.b2">School team, no school funding</option><option value="school-funded" data-i18n="gr.b3">School team with some funding</option></select>
  </fieldset>
 
  <fieldset class="gstep" data-step="2"><legend class="sr-only" data-i18n="gr.s2">WHO WE TALK TO</legend>
@@ -64,8 +63,10 @@
    <div><label for="applicant" data-i18n="gr.applicant">YOUR NAME</label><input id="applicant" name="applicant" type="text" maxlength="90" required/></div>
    <div><label for="role" data-i18n="gr.role">YOUR ROLE</label><input id="role" name="role" type="text" maxlength="60" required/></div>
   </div>
-  <label for="appEmail" data-i18n="gr.appEmail">YOUR EMAIL</label>
-  <input id="appEmail" name="appEmail" type="email" maxlength="254" required/>
+  <div class="g-two">
+   <div><label for="appEmail" data-i18n="gr.appEmail">YOUR EMAIL</label><input id="appEmail" name="appEmail" type="email" maxlength="254" required/></div>
+   <div><label for="phone" data-i18n="gr.phone">PHONE OR ZALO</label><input id="phone" name="phone" type="tel" maxlength="30" required/></div>
+  </div>
   
   <div class="g-two">
    <div><label for="mentor" data-i18n="gr.mentor">MENTOR OR COACH</label><input id="mentor" name="mentor" type="text" maxlength="90" required/></div>

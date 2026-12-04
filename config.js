@@ -53,7 +53,8 @@ window.LAMBDA_CONFIG = {
     {name:'LotusHacks', logo:'assets/sponsors/lotushacks.png', url:'https://lotushack.org', about:'A hackathon bringing together young builders and innovators in Vietnam.'},
     {name:'sixonefour labs', logo:'assets/sponsors/sixonefour-labs.png', url:'https://sixonefourlabs.com', about:'Proud sponsor of Lambda Robotics.'},
     {name:'Symbotic', logo:'assets/sponsors/symbotic.png', url:'https://www.symbotic.com', about:'A robotics and AI company transforming supply chains with automated warehouse systems.'},
-    {name:'Anh Dong', logo:'assets/sponsors/anhdong.png', url:'https://anhdong.vn', about:'Proud sponsor of Lambda Robotics.'}
+    {name:'Anh Dong', logo:'assets/sponsors/anhdong.png', url:'https://anhdong.vn', about:'Proud sponsor of Lambda Robotics.'},
+    {name:'Saigon South Dragons', logo:'assets/sponsors/frc-10951.png', url:'https://www.thebluealliance.com/team/10951', about:'FRC Team 10951 from Saigon South International School. Fellow FIRST robotics team in Ho Chi Minh City.'}
   ],
   members: [
     {name:'Sonic Nguyen',role:'Team Captain',photo:'assets/team/member-01.jpg'},
@@ -130,7 +131,8 @@ window.LAMBDA_CONFIG = {
       {about:'Cuộc thi hackathon quy tụ những người trẻ đam mê sáng tạo và công nghệ tại Việt Nam.'},
       {about:'Tự hào là nhà tài trợ của Lambda Robotics.'},
       {about:'Công ty robot và AI đang thay đổi chuỗi cung ứng bằng hệ thống kho hàng tự động.'},
-      {about:'Tự hào là nhà tài trợ của Lambda Robotics.'}
+      {about:'Tự hào là nhà tài trợ của Lambda Robotics.'},
+      {about:'Đội FRC #10951 từ Trường Quốc tế Nam Sài Gòn. Đồng đội FIRST tại TP. Hồ Chí Minh.'}
     ],
     members: [
       {role:'Đội trưởng'},

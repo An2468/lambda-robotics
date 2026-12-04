@@ -105,7 +105,9 @@ backers.forEach((s,i)=>{
  b.innerHTML=s.logo?`<img src="${safe(s.logo)}" alt=""/>`:`<b>${safe(s.name)}</b>`;
  ['click','mouseenter','focus'].forEach(ev=>b.addEventListener(ev,()=>showBacker(i)));
  backerRow.appendChild(b);
+ // Row 1: first two. Row 2: next three. Row 3+: remaining alone or wrapping.
  if(i===1&&backers.length>2)backerRow.appendChild(Object.assign(document.createElement('span'),{className:'backer-break'}));
+ if(i===4&&backers.length>5)backerRow.appendChild(Object.assign(document.createElement('span'),{className:'backer-break'}));
 });
 if(backers.length)showBacker(0);else{const sec=$('#sponsors');if(sec)sec.hidden=true}
 }

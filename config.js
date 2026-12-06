@@ -66,7 +66,7 @@ window.LAMBDA_CONFIG = {
     {name:'Felix Diep',role:'Mechanical & Build Team',photo:'assets/team/member-07.jpg'},
     {name:'Duy Anh',role:'Software & Build Team',photo:'assets/team/member-08.jpg'},
     {name:'Member 09',role:'Outreach',photo:''},
-    {name:'Member 10',role:'Operations',photo:''}
+    {name:'Miki Nguyen',role:'Business and Media',photo:'assets/team/member-10.jpg'}
   ],
   // Community outreach photos. Same rule: save to `suggest`, then set `src`.
   outreach: [
@@ -144,7 +144,7 @@ window.LAMBDA_CONFIG = {
       {role:'Cơ khí & Chế tạo'},
       {role:'Phần mềm & Chế tạo'},
       {name:'Thành viên 09',role:'Cộng đồng'},
-      {name:'Thành viên 10',role:'Vận hành'}
+      {name:'Miki Nguyen',role:'Kinh doanh & Truyền thông'}
     ],
     milestones: [
       {date:'05/2026',label:'KHỞI ĐẦU',title:'Một đội độc lập ra đời.',body:'Mười học sinh cùng chung niềm đam mê robot, kỹ thuật và thi đấu.'},

@@ -65,7 +65,7 @@ window.LAMBDA_CONFIG = {
     {name:'Duc Duong',role:'Sr. Full Stack Engineer',photo:'assets/team/member-06.jpg'},
     {name:'Felix Diep',role:'Mechanical & Build Team',photo:'assets/team/member-07.jpg'},
     {name:'Duy Anh',role:'Software & Build Team',photo:'assets/team/member-08.jpg'},
-    {name:'Member 09',role:'Outreach',photo:''},
+    {name:'Gia Bao',role:'Software Member',photo:'assets/team/member-09.jpg'},
     {name:'Miki Nguyen',role:'Business and Media',photo:'assets/team/member-10.jpg'}
   ],
   // Community outreach photos. Same rule: save to `suggest`, then set `src`.
@@ -143,7 +143,7 @@ window.LAMBDA_CONFIG = {
       {role:'Kỹ sư Full Stack cấp cao'},
       {role:'Cơ khí & Chế tạo'},
       {role:'Phần mềm & Chế tạo'},
-      {name:'Thành viên 09',role:'Cộng đồng'},
+      {name:'Gia Bao',role:'Thành viên Phần mềm'},
       {name:'Miki Nguyen',role:'Kinh doanh & Truyền thông'}
     ],
     milestones: [

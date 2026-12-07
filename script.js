@@ -806,7 +806,12 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
      return;
     }
     const lab=form.querySelector(`label[for="${el.id}"]`);
-    row(lab?lab.textContent.replace(/\s*\(.*\)$/,'').trim():el.name,el.value.trim());
+    // A select's value is a short code ('veteran'). Read back the sentence the
+    // applicant actually picked, not the code we store.
+    const shown=el.tagName==='SELECT'&&el.selectedOptions[0]
+      ?el.selectedOptions[0].textContent.trim()
+      :el.value.trim();
+    row(lab?lab.textContent.replace(/\s*\(.*\)$/,'').trim():el.name,shown);
    });
   });
  }

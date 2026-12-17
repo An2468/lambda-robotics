@@ -834,7 +834,7 @@ html[lang="vi"] .wipe>span{padding-top:.04em}
 .gform select,.gform textarea{
  width:100%;padding:13px 14px;background:#0d0f13;border:1px solid #ffffff1f;border-radius:6px;
  color:#eef1f5;font:14px var(--font);outline-offset:2px;transition:border-color .25s,background .25s}
-.gform textarea{resize:vertical;line-height:1.55}
+.gform textarea{display:block;resize:vertical;line-height:1.55;min-height:130px}
 .gform input:focus,.gform select:focus,.gform textarea:focus{border-color:var(--glow);background:#10131a}
 .gform input[aria-invalid="true"],.gform textarea[aria-invalid="true"],.gform select[aria-invalid="true"]{border-color:#d98a6a}
 .g-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}

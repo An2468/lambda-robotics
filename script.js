@@ -672,7 +672,7 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
  rail.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
 })();
 
-// Team grants: the five-step application other FIRST teams fill in. Guarded on
+// Team grants: the application other FIRST teams fill in. Guarded on
 // #grantForm, so the other two pages skip the whole block.
 (function grantForm(){
  const form=document.querySelector('#grantForm');
@@ -684,8 +684,8 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
  const bars=[...form.querySelectorAll('.g-prog i')];
  const back=$('#gBack'),next=$('#gNext'),send=$('#gSend');
  const status=$('#gStatus'),stepNum=$('#gStepNum'),stepName=$('#gStepName');
- const names=['gr.s1','gr.s2','gr.s3','gr.s4','gr.s5'];
- const fallbackNames=['YOUR TEAM','WHO WE TALK TO','WHAT YOU NEED','YOUR STORY','REVIEW'];
+ const names=['gr.s1','gr.s2','gr.s3','gr.s4','gr.s5','gr.s6','gr.s7'];
+ const fallbackNames=['YOUR TEAM','WHO WE TALK TO','TEAM BACKGROUND & EXPERIENCE','TECHNICAL DEVELOPMENT','GRANT REQUIREMENTS & RESOURCE NEEDS','ACCOUNTABILITY AND REPORTING','REVIEW'];
  const KEY='lambda-grant-draft';
  let at=0;
 
@@ -762,12 +762,6 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
   const step=steps[at];
   const fields=[...step.querySelectorAll('input,select,textarea')];
   fields.forEach(f=>f.removeAttribute('aria-invalid'));
-  // the needs checkboxes are a group: one tick anywhere satisfies them
-  const needs=[...step.querySelectorAll('input[name="needs"]')];
-  if(needs.length&&!needs.some(n=>n.checked)){
-   status.textContent=T('gr.vNeeds','Pick at least one thing the grant would cover.');
-   status.className='g-status bad';needs[0].focus();return false;
-  }
   const bad=fields.find(f=>!f.checkValidity());
   if(bad){
    bad.setAttribute('aria-invalid','true');
@@ -793,16 +787,14 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
    if(v){dd.textContent=v}else{dd.textContent=T('gr.blank','— not answered');dd.className='empty'}
    dlist.appendChild(d);
   };
-  steps.slice(0,4).forEach(step=>{
+  steps.slice(0,-1).forEach(step=>{
    const done=new Set();
    step.querySelectorAll('input,select,textarea').forEach(el=>{
     if(!el.name||done.has(el.name))return;
     done.add(el.name);
     if(el.type==='checkbox'){
-     const picks=[...step.querySelectorAll(`input[name="${el.name}"]`)]
-      .filter(c=>c.checked).map(c=>c.nextElementSibling?c.nextElementSibling.textContent.trim():c.value);
-     if(el.name.startsWith('agree'))return;         // the ticks are not worth re-reading
-     row(T('gr.needs','WHAT WOULD THE GRANT COVER?'),picks.join(', '));
+     const span=el.parentElement&&el.parentElement.querySelector('span');
+     row(span?span.textContent.trim():el.name,el.checked?T('gr.yes','Yes'):T('gr.no','No'));
      return;
     }
     const lab=form.querySelector(`label[for="${el.id}"]`);
@@ -826,7 +818,6 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
    if(el.type==='checkbox'){if(el.checked)(data[el.name]=[].concat(data[el.name]||[])).push(el.value||'yes')}
    else data[el.name]=el.value.trim();
   });
-  data.needs=[].concat(data.needs||[]).join(', ');
   const subject='Lambda grant application — '+(data.teamName||'')+' #'+(data.teamNumber||'');
   data._subject=subject;   // Formspree
   data.subject=subject;    // Web3Forms

@@ -24,7 +24,7 @@
   <div class="ghero-meta reveal">
    <div><b id="grStatusLabel" data-i18n="gr.mOpen">APPLICATIONS OPEN</b><span data-i18n="gr.m1">Closes <i id="grDeadline">—</i></span></div>
    <div><b id="grMax">—</b><span data-i18n="gr.m2">Typical grant, paid in kind</span></div>
-   <div><b data-i18n="gr.m3b">~10 MINUTES</b><span data-i18n="gr.m3">Five steps, saved as you go</span></div>
+   <div><b data-i18n="gr.m3b">~10 MINUTES</b><span data-i18n="gr.m3">Seven steps, saved as you go</span></div>
   </div>
   <a class="ghero-cta reveal nav-fwd" href="#apply" data-i18n="gr.cta">APPLY NOW</a>
  </div>
@@ -35,10 +35,10 @@
 
 <section class="gal alt" id="apply">
  <div class="gal-head"><h2 data-i18n="gr.applyH">Apply.</h2>
-  <p data-i18n="gr.applyP">Five steps. Nothing here needs a document, a budget spreadsheet or a signature. Write it the way you would say it.</p></div>
+  <p data-i18n="gr.applyP">Seven steps. Nothing here needs a document, a budget spreadsheet or a signature. Write it the way you would say it.</p></div>
  <form class="gform" id="grantForm" novalidate>
- <div class="g-prog" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></div>
- <p class="g-stepline"><span id="gStepNum">01</span> / 05 <span id="gStepName" data-i18n="gr.s1">YOUR TEAM</span></p>
+ <div class="g-prog" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div>
+ <p class="g-stepline"><span id="gStepNum">01</span> / 07 <span id="gStepName" data-i18n="gr.s1">YOUR TEAM</span></p>
 
  <fieldset class="gstep is-on" data-step="1"><legend class="sr-only" data-i18n="gr.s1">YOUR TEAM</legend>
   <div class="g-two">
@@ -76,36 +76,37 @@
   <input id="link" name="link" type="url" maxlength="200" placeholder="https://"/>
  </fieldset>
 
- <fieldset class="gstep" data-step="3"><legend class="sr-only" data-i18n="gr.s3">WHAT YOU NEED</legend>
-  <label data-i18n="gr.needs">WHAT WOULD THE GRANT COVER?</label>
-  <p class="g-hint" data-i18n="gr.needsh">Tick everything that applies.</p>
-  <div class="g-checks">
-   <label><input type="checkbox" name="needs" value="registration"/><span data-i18n="gr.c1">Registration fees</span></label>
-   <label><input type="checkbox" name="needs" value="parts"/><span data-i18n="gr.c2">Parts and materials</span></label>
-   <label><input type="checkbox" name="needs" value="tools"/><span data-i18n="gr.c3">Tools</span></label>
-   <label><input type="checkbox" name="needs" value="field"/><span data-i18n="gr.c4">Field elements</span></label>
-   <label><input type="checkbox" name="needs" value="travel"/><span data-i18n="gr.c5">Travel to a competition</span></label>
-   <label><input type="checkbox" name="needs" value="outreach"/><span data-i18n="gr.c6">Outreach materials</span></label>
-  </div>
-  <label for="itemised" data-i18n="gr.itemised">WHAT WOULD YOU BUY?</label><p class="g-hint" data-i18n="gr.itemisedh">List the items and roughly what each costs. A rough list beats a perfect one.</p><textarea id="itemised" name="itemised" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
-  <label for="amount" data-i18n="gr.amount">ROUGH TOTAL</label>
-  <p class="g-hint" data-i18n="gr.amounth">Any currency. Write the number and the currency, e.g. 3,000,000 VND.</p>
-  <input id="amount" name="amount" type="text" maxlength="40" required/>
-  <label for="without" data-i18n="gr.without">WHAT HAPPENS WITHOUT IT?</label><p class="g-hint" data-i18n="gr.withouth">Be honest. "We cannot register" is a stronger answer than a vague one.</p><textarea id="without" name="without" rows="4" maxlength="960" required data-count="960"></textarea><span class="g-count" aria-live="polite"></span>
+ <fieldset class="gstep" data-step="3"><legend class="sr-only" data-i18n="gr.s3">TEAM BACKGROUND &amp; EXPERIENCE</legend>
+  <label for="inspired" data-i18n="gr.inspired">WHAT INSPIRED YOUR TEAM TO PARTICIPATE IN FTC?</label><textarea id="inspired" name="inspired" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="accomplishments" data-i18n="gr.accomplishments">WHAT ARE YOUR TEAM'S BIGGEST ACCOMPLISHMENTS SO FAR?</label><textarea id="accomplishments" name="accomplishments" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="challenges" data-i18n="gr.challenges">WHAT CHALLENGES HAS YOUR TEAM FACED IN DEVELOPING ITS ROBOTICS PROGRAM?</label><textarea id="challenges" name="challenges" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="standout" data-i18n="gr.standout">WHAT MAKES YOUR TEAM STAND OUT FROM OTHER FTC TEAMS?</label><textarea id="standout" name="standout" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
  </fieldset>
 
- <fieldset class="gstep" data-step="4"><legend class="sr-only" data-i18n="gr.s4">YOUR STORY</legend>
-  <label for="built" data-i18n="gr.built">WHAT HAVE YOU BUILT SO FAR?</label><p class="g-hint" data-i18n="gr.builth">Anything counts: a drivetrain, a prototype, a half-finished robot. Photos are not required.</p><textarea id="built" name="built" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
-  <label for="barrier" data-i18n="gr.barrier">YOUR BIGGEST BARRIER THIS SEASON</label><p class="g-hint" data-i18n="gr.barrierh">Money, space, tools, mentors, time. What is actually in the way?</p><textarea id="barrier" name="barrier" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
-  <label for="outreach" data-i18n="gr.outreach">WHO ELSE DOES YOUR TEAM REACH?</label><p class="g-hint" data-i18n="gr.outreachh">Workshops, younger students, your school. Write "none yet" if that is the truth; it will not count against you.</p><textarea id="outreach" name="outreach" rows="4" maxlength="960" data-count="960"></textarea><span class="g-count" aria-live="polite"></span>
+ <fieldset class="gstep" data-step="4"><legend class="sr-only" data-i18n="gr.s4">TECHNICAL DEVELOPMENT</legend>
+  <label for="devStage" data-i18n="gr.stage">WHAT STAGE IS YOUR TEAM CURRENTLY AT IN ROBOT DEVELOPMENT?</label><textarea id="devStage" name="devStage" rows="4" maxlength="960" required data-count="960"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="finishBy" data-i18n="gr.finishBy">WHEN ARE YOU EXPECTED TO FINISH YOUR ROBOT?</label><input id="finishBy" name="finishBy" type="text" maxlength="80" required/>
+ </fieldset>
+
+ <fieldset class="gstep" data-step="5"><legend class="sr-only" data-i18n="gr.s5">GRANT REQUIREMENTS &amp; RESOURCE NEEDS</legend>
+  <label for="resources" data-i18n="gr.resources">WHAT SPECIFIC RESOURCES OR COMPONENTS ARE YOU REQUESTING FROM THE LAMBDA GRANT?</label><textarea id="resources" name="resources" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="whyNeed" data-i18n="gr.whyNeed">WHY DOES YOUR TEAM NEED THESE PARTICULAR RESOURCES?</label><textarea id="whyNeed" name="whyNeed" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="improve" data-i18n="gr.improve">HOW WILL THESE RESOURCES DIRECTLY IMPROVE YOUR ROBOT OR TEAM'S CAPABILITIES?</label><textarea id="improve" name="improve" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+  <label for="manage" data-i18n="gr.manage">IF AWARDED THE GRANT, HOW DO YOU PLAN TO DISTRIBUTE AND MANAGE THESE RESOURCES?</label><textarea id="manage" name="manage" rows="4" maxlength="1200" required data-count="1200"></textarea><span class="g-count" aria-live="polite"></span>
+ </fieldset>
+
+ <fieldset class="gstep" data-step="6"><legend class="sr-only" data-i18n="gr.s6">ACCOUNTABILITY AND REPORTING</legend>
   <div class="g-agree">
-   <label><input type="checkbox" name="agreeTrue" required/><span data-i18n="gr.a1">Everything here is accurate.</span></label>
-   <label><input type="checkbox" name="agreeReport" required/><span data-i18n="gr.a2">If we are funded, we will send a short update and a few photos afterwards.</span></label>
-   <label><input type="checkbox" name="agreePublic"/><span data-i18n="gr.a3">Lambda may name our team publicly as a grant recipient. <em data-i18n="gr.optional">(optional)</em></span></label>
+   <label><input type="checkbox" name="agreeUpdates" required/><span data-i18n="gr.aUpdates">Do you agree to provide periodic updates on how the granted resources are being used?</span></label>
+   <label><input type="checkbox" name="agreeMedia" required/><span data-i18n="gr.aMedia">Do you agree to submit photos or videos documenting the use of the granted resources in your robot development?</span></label>
+   <label><input type="checkbox" name="agreeCredit" required/><span data-i18n="gr.aCredit">Do you agree to acknowledge Lambda Robotics as the sponsor in relevant team posts or publications?</span></label>
+   <label><input type="checkbox" name="agreeUse" required/><span data-i18n="gr.aUse">Do you agree to maintain and properly use all granted resources for educational and FTC-related purposes?</span></label>
+   <label><input type="checkbox" name="agreeNotify" required/><span data-i18n="gr.aNotify">Do you agree to notify Lambda Robotics if any granted resources are lost, damaged, or no longer needed?</span></label>
+   <label><input type="checkbox" name="agreeShare" required/><span data-i18n="gr.aShare">Do you agree to share your team's progress and experience with the Lambda FTC community when requested?</span></label>
   </div>
  </fieldset>
 
- <fieldset class="gstep" data-step="5"><legend class="sr-only" data-i18n="gr.s5">REVIEW</legend>
+ <fieldset class="gstep" data-step="7"><legend class="sr-only" data-i18n="gr.s7">REVIEW</legend>
   <p class="g-note" data-i18n="gr.reviewNote">Check it over. You can go back and change anything.</p>
   <dl class="g-review" id="gReview"></dl>
  </fieldset>
@@ -126,8 +127,8 @@
   <details><summary data-i18n="gr.q1">Are you not a rookie team yourselves?</summary><p data-i18n="gr.q1a">Yes. That is the point. We are one season in, we remember what it cost, and we would rather pass some of it on now than wait until we are a big team.</p></details>
   <details><summary data-i18n="gr.q2">Do we get cash?</summary><p data-i18n="gr.q2a">No. We buy the parts or pay the fee directly. It avoids transfers between minors, bank problems and currency fees, and it means the money reaches the thing you asked for.</p></details>
   <details><summary data-i18n="gr.q3">Can we apply if we already have a sponsor?</summary><p data-i18n="gr.q3a">Yes, though a team with no support will usually come first. Say what your sponsor already covers so we fund the gap instead of doubling up.</p></details>
-  <details><summary data-i18n="gr.q4">What do you want in return?</summary><p data-i18n="gr.q4a">A short update and a few photos once the season is under way. That is all. Naming your team publicly is optional and you choose it on the form.</p></details>
-  <details><summary data-i18n="gr.q5">We need something that is not on your list.</summary><p data-i18n="gr.q5a">Apply anyway and describe it. The list is what we expect, not what we are limited to.</p></details>
+  <details><summary data-i18n="gr.q4">What do you want in return?</summary><p data-i18n="gr.q4a">Periodic updates, photos or videos of the resources in use, and a credit to Lambda Robotics in posts about the grant. Those are conditions of the grant, and you agree to them on the form.</p></details>
+  <details><summary data-i18n="gr.q5">We need something unusual.</summary><p data-i18n="gr.q5a">Describe it in the resources question. There is no fixed list.</p></details>
  </div>
 </section>
 

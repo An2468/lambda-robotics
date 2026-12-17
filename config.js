@@ -26,8 +26,8 @@ window.LAMBDA_CONFIG = {
   grantKey: '9028a941-2632-459c-9eda-817c97719bad',
   grants: {
     open: true,            // false closes applications and hides the form
-    deadline: '2027-01-31',// shown on the page and used to auto-close
-    decisionBy: '2027-02-14',
+    deadline: '2026-12-31',// shown on the page and used to auto-close
+    rolling: true,         // reviewed as applications come in, until the deadline
     typical: '3,000,000 VND'  // the headline figure; edit per season
   },
   newsletterEndpoint: '', // Optional: HTTPS endpoint accepting POST JSON

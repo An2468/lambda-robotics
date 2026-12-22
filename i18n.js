@@ -26,11 +26,12 @@ const VI={
 
 
  // --- pocket page ---
- 'pk.nav':'POCKET','pk.line':'Tự làm máy chơi game của riêng bạn. Rồi hack nó.',
- 'pk.about':'Pocket là bộ kit dành cho các bạn nhỏ. Bạn sẽ tự lắp máy arcade tại workshop của chúng mình, rồi học lập trình và thay đổi trò chơi cùng AI. Bộ kit được tặng miễn phí.',
- 'pk.soon':'Sắp ra mắt','pk.dates':'Sắp ra mắt. Lịch workshop sẽ được đăng tại trang này.','pk.game':'Một chú robot nhỏ nhảy qua các khối',
- 'pk.jump':'Nhảy','pk.hackH':'Hack trò chơi này','pk.h1':'Chạy nhanh hơn','pk.h2':'Lên mặt trăng','pk.h3':'Biến thành khổng lồ','pk.h4':'Chơi giúp mình',
- 'pk.tap':'Chạm để chơi','pk.again':'Chạm để chơi lại',
+ 'pk.nav':'POCKET','pk.line':'Tự làm máy arcade của riêng bạn. Rồi hack nó.',
+ 'pk.about':'Pocket là bộ kit dành cho các bạn nhỏ. Bạn sẽ tự lắp máy tại workshop của chúng mình, rồi học lập trình và thay đổi trò chơi cùng AI. Bộ kit được tặng miễn phí.',
+ 'pk.dates':'Sắp ra mắt. Lịch workshop sẽ được đăng tại trang này.',
+ 'pk.alt':'Pocket, máy arcade cầm tay màu trắng với cần điều khiển màu cam và màn hình màu nhỏ','pk.stick':'Cần điều khiển',
+ 'pk.hackH':'Hack trò chơi trên màn hình','pk.h1':'Chạy nhanh hơn','pk.h2':'Thêm mưa sao','pk.h3':'Phóng to khay hứng','pk.h4':'Chơi giúp mình',
+ 'pk.how':'Kéo cần điều khiển hoặc dùng phím mũi tên để chơi.','pk.howTouch':'Kéo cần điều khiển hoặc trượt ngón tay trên màn hình để chơi.','pk.over':'Bạn hứng được {n} ngôi sao. Kéo cần điều khiển để chơi lại.','pk.again':'Chơi lại nhé?',
 
  // --- build page ---
  'nav.home':'\u2190 TRANG CH\u1ee6','nav.journey':'H\u00c0NH TR\u00ccNH','nav.build':'CH\u1ebe T\u1ea0O',

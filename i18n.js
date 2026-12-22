@@ -25,6 +25,13 @@ const VI={
  'hero.partners':'ĐỐI TÁC','strip.aria':'Nhà tài trợ',
 
 
+ // --- pocket page ---
+ 'pk.nav':'POCKET','pk.line':'Tự làm máy chơi game của riêng bạn. Rồi hack nó.',
+ 'pk.about':'Pocket là bộ kit dành cho các bạn nhỏ. Bạn sẽ tự lắp máy arcade tại workshop của chúng mình, rồi học lập trình và thay đổi trò chơi cùng AI. Bộ kit được tặng miễn phí.',
+ 'pk.soon':'Sắp ra mắt','pk.dates':'Sắp ra mắt. Lịch workshop sẽ được đăng tại trang này.','pk.game':'Một chú robot nhỏ nhảy qua các khối',
+ 'pk.jump':'Nhảy','pk.hackH':'Hack trò chơi này','pk.h1':'Chạy nhanh hơn','pk.h2':'Lên mặt trăng','pk.h3':'Biến thành khổng lồ','pk.h4':'Chơi giúp mình',
+ 'pk.tap':'Chạm để chơi','pk.again':'Chạm để chơi lại',
+
  // --- build page ---
  'nav.home':'\u2190 TRANG CH\u1ee6','nav.journey':'H\u00c0NH TR\u00ccNH','nav.build':'CH\u1ebe T\u1ea0O',
  'journey.kicker':'03 / H\u00c0NH TR\u00ccNH','journey.h':'\u0110ANG<br>T\u1ea0O N\u00caN.',

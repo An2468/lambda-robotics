@@ -894,3 +894,6 @@ html[lang="vi"] .wipe>span{padding-top:.04em}
  .g-actions button{flex:1 0 auto}
 }
 @media(prefers-reduced-motion:reduce){.g-prog i,.ghero-cta,.gform input,.gform select,.gform textarea{transition:none}}
+
+/* between the hamburger and a full-width bar the links need the tag's room */
+@media(min-width:961px) and (max-width:1099px){.logo-tag{display:none}}

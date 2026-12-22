@@ -27,8 +27,8 @@ const VI={
 
  // --- pocket page ---
  'pk.nav':'POCKET','pk.line':'Tự làm máy arcade. Lập trình cùng AI.',
- 'pk.about':'Pocket là bộ kit máy arcade cầm tay cho các bạn nhỏ, có cần điều khiển và màn hình màu. Thông tin chi tiết sẽ sớm được cập nhật.',
- 'pk.s1':'Tự lắp','pk.s1p':'Tự tay lắp máy arcade tại workshop của Lambda.','pk.s2':'Lập trình','pk.s2p':'Dùng AI để thay đổi trò chơi theo ý mình.','pk.s3':'Mang về','pk.s3p':'Bộ kit miễn phí, lắp xong là mang về nhà.',
+ 'pk.about':'Workshop miễn phí của Lambda dành cho các kỹ sư tương lai. Pocket là máy arcade cầm tay bạn sẽ tự lắp tại đó.',
+ 'pk.get':'Bạn sẽ nhận được','pk.s1':'Lớp học miễn phí','pk.s1p':'Học lắp ráp và lập trình cùng đội Lambda.','pk.s2':'Ứng dụng để hack','pk.s2p':'Dùng AI để thay đổi trò chơi của bạn.','pk.s3':'Chiếc Pocket của riêng bạn','pk.s3p':'Máy arcade cầm tay có cần điều khiển và màn hình màu. Bạn được giữ luôn.',
  'pk.soon':'Sắp ra mắt',
  'pk.alt':'Pocket, máy arcade cầm tay màu trắng với cần điều khiển màu cam và màn hình màu nhỏ','pk.stick':'Cần điều khiển',
  'pk.again':'Chơi lại nhé?',

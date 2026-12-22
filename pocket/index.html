@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#9fbdd5"/>
-<meta name="description" content="Pocket is an outreach charity project from Team Lambda: a free kit for kids to build their own arcade, then hack it with AI. Coming soon."/>
-<meta property="og:title" content="Pocket, coming soon"/><meta property="og:description" content="Build your own arcade. Then hack it. An outreach charity project from Team Lambda."/>
+<meta name="description" content="Pocket is an outreach charity project from Team Lambda: a free kit for kids to build their own arcade and code it with AI. Coming soon."/>
+<meta property="og:title" content="Pocket, coming soon"/><meta property="og:description" content="A free kit for kids to build their own arcade and code it with AI. An outreach charity project from Team Lambda."/>
 <meta property="og:image" content="https://lambdarobotics.org/assets/pocket/share.jpg"/><meta name="twitter:card" content="summary_large_image"/>
 <title>Pocket, coming soon | Lambda Robotics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -30,8 +30,7 @@ main{flex:1;overflow-x:clip;display:grid;grid-template-columns:minmax(0,430px) m
 h1{margin:0 0 0 -.05em;font-size:clamp(76px,9.6vw,142px);line-height:.95;font-weight:700;letter-spacing:-.055em}
 .soon{display:inline-block;margin:24px 0 0;padding:10px 24px 12px;border-radius:18px;background:var(--orange);font-size:clamp(33px,3.3vw,46px);line-height:1.25;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 .line{margin:24px 0 0;font-size:clamp(24px,2.2vw,31px);line-height:1.3;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
-.about,.dates{margin:16px 0 0}
-.dates{font-weight:600}
+.about{margin:16px 0 0}
 
 /* the photo dissolves into the page, so the device sits on the page itself */
 .toy{grid-area:toy;align-self:center;margin:0}
@@ -65,14 +64,13 @@ canvas{position:absolute;left:0;top:0;width:320px;height:240px;transform-origin:
  .wait *{animation-play-state:paused!important}
  h1 span{display:inline-block;transform-origin:50% 100%;animation:drop .75s calc(var(--i)*70ms) cubic-bezier(.3,1.5,.5,1) backwards}
  .stage{animation:land 1s .35s cubic-bezier(.2,1.25,.4,1) backwards}
- .soon{transform-origin:0 100%;animation:pop .6s 2.3s cubic-bezier(.3,1.7,.5,1) backwards,blink .42s 3s steps(1) 3}
- .line,.about,.dates,.how{animation:appear .5s backwards}
- .line{animation-delay:.8s}.about{animation-delay:.95s}.dates{animation-delay:1.1s}.how{animation-delay:2.4s}
+ .soon{transform-origin:0 100%;animation:pop .6s 2.3s cubic-bezier(.3,1.7,.5,1) backwards}
+ .line,.about,.how{animation:appear .5s backwards}
+ .line{animation-delay:.8s}.about{animation-delay:.95s}.how{animation-delay:2.4s}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-90px) scaleY(1.25)}55%{opacity:1}}
 @keyframes land{from{opacity:0;transform:translate(90px,-120px) rotate(9deg) scale(1.12)}45%{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.3) rotate(-9deg)}}
-@keyframes blink{50%{background:var(--shell)}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
 .spark{position:fixed;left:0;top:0;width:24px;height:24px;z-index:3;pointer-events:none;
  background:linear-gradient(var(--navy) 0 0) center/8px 8px,linear-gradient(#ffd98a 0 0) center/8px 24px,linear-gradient(#ffd98a 0 0) center/24px 8px;background-repeat:no-repeat}
@@ -85,9 +83,8 @@ canvas{position:absolute;left:0;top:0;width:320px;height:240px;transform-origin:
  <div class="copy">
   <h1 aria-label="Pocket"><span aria-hidden="true" style="--i:0">P</span><span aria-hidden="true" style="--i:1">o</span><span aria-hidden="true" style="--i:2">c</span><span aria-hidden="true" style="--i:3">k</span><span aria-hidden="true" style="--i:4">e</span><span aria-hidden="true" style="--i:5">t</span></h1>
   <p class="soon" data-i18n="pk.soon">Coming soon</p>
-  <p class="line" data-i18n="pk.line">Build your own arcade. Then hack it.</p>
-  <p class="about" data-i18n="pk.about">Pocket is an outreach charity project from Team Lambda: an arcade kit for kids. You put the arcade together at one of our workshops, then learn to code it and change its games with AI. The kits are free.</p>
-  <p class="dates" data-i18n="pk.dates">More info coming soon.</p>
+  <p class="line" data-i18n="pk.line">A free kit for kids to build their own arcade and code it with AI.</p>
+  <p class="about" data-i18n="pk.about">An outreach charity project from Team Lambda. More info coming soon.</p>
  </div>
  <figure class="toy">
   <div class="crop"><div class="stage" id="stage">

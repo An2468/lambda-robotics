@@ -26,8 +26,8 @@ const VI={
 
 
  // --- pocket page ---
- 'pk.nav':'POCKET','pk.line':'Bộ kit miễn phí để các bạn nhỏ tự làm máy arcade và lập trình cùng AI.',
- 'pk.about':'Dự án thiện nguyện vì cộng đồng của đội Lambda. Thông tin chi tiết sẽ sớm được cập nhật.',
+ 'pk.nav':'POCKET','pk.line':'Tự làm máy arcade. Lập trình cùng AI.',
+ 'pk.about':'Miễn phí cho các bạn nhỏ. Dự án thiện nguyện của đội Lambda.',
  'pk.soon':'Sắp ra mắt',
  'pk.alt':'Pocket, máy arcade cầm tay màu trắng với cần điều khiển màu cam và màn hình màu nhỏ','pk.stick':'Cần điều khiển',
  'pk.how':'Kéo cần điều khiển hoặc dùng phím mũi tên để chơi.','pk.howTouch':'Kéo cần điều khiển hoặc trượt ngón tay trên màn hình để chơi.','pk.over':'Bạn hứng được {n} ngôi sao. Kéo cần điều khiển để chơi lại.','pk.again':'Chơi lại nhé?',

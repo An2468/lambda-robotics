@@ -2,7 +2,7 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "scrimyard.lambdarobotics.org" }],
       "destination": "https://lambdarobotics.org/scrimyard",
       "permanent": false

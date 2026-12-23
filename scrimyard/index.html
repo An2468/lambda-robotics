@@ -56,7 +56,7 @@ h1 .b{margin:-.05em 0 0 .2em;background:#fff}
 .intro{align-self:start;position:sticky;top:48px}
 .intro p{margin-top:18px;max-width:26em}
 .intro .small{font-size:15px;color:#d8cfbd}
-form{display:grid;gap:30px}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:640px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
 fieldset{min-width:0;margin:0;padding:0;border:0}
 .field label,legend{display:block;padding:0;margin-bottom:10px;font-weight:600}
@@ -70,6 +70,19 @@ textarea{min-height:110px;resize:vertical}
 .picks label:hover span{border-color:var(--yellow)}
 .picks input:checked+span{border-color:var(--yellow);background:var(--yellow);color:var(--ink);font-weight:600}
 .picks input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.agree{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.agree input{flex:none;width:28px;height:28px;margin:0;border-radius:4px;accent-color:var(--yellow);cursor:pointer}
+.under{margin-top:12px}
+.field .picks label{margin:0;font-weight:400}
+.field input:disabled{opacity:.35}
+::placeholder{color:#8d8271;opacity:1}
+summary{width:fit-content;padding:10px 0;font-weight:600;cursor:pointer}
+summary:hover{text-decoration:underline;text-underline-offset:5px}
+.more summary{color:var(--yellow)}
+.moreq{display:grid;gap:30px;padding:18px 0 8px}
+.intro details{margin-top:8px}
+.intro details p{margin-top:8px}
+.intro .small a{color:#fff}
 .trap{position:absolute;left:-9999px}
 .send{justify-self:start;margin:0;background:var(--yellow);color:var(--ink)}
 .send:disabled{opacity:.6;cursor:default;transform:none}
@@ -119,23 +132,30 @@ textarea{min-height:110px;resize:vertical}
 <main class="join" id="join">
  <div class="intro">
   <h2 data-i18n="sy.join">Join the waitlist</h2>
-  <p data-i18n="sy.joinP">We’ll email you when it’s your turn. Only your email is required.</p>
-  <p class="small" data-i18n="sy.under13">Under 13? Ask a parent or coach to fill this in with their own email.</p>
-  <p class="small" data-i18n="sy.privacy">We use your answers only for the Scrimyard waitlist and don’t share them. You can ask us to delete them at any time.</p>
+  <p data-i18n="sy.quick">All we need is your email and team number. We’ll write to you when it’s your turn.</p>
+  <p class="small" data-i18n="sy.under16">Under 16? Ask a parent or guardian to sign up with their own email.</p>
+  <details class="small"><summary data-i18n="sy.how">How we use your answers</summary>
+   <p data-i18n="sy.keep">Only for the Scrimyard waitlist. They are collected with Google Sheets and Web3Forms, only the organizers at Lambda Robotics can read them, and we don’t share them with anyone else. We delete them within 3 months after Scrimyard opens to everyone.</p>
+   <p><span data-i18n="sy.ask">To see, change or delete your answers, write to</span> <a href="mailto:teamlambdarobotics@gmail.com?subject=Scrimyard%20waitlist">teamlambdarobotics@gmail.com</a></p>
+  </details>
  </div>
  <form id="waitlist" novalidate>
-  <div class="two">
-   <div class="field"><label for="email" data-i18n="sy.q1">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="status"/></div>
-   <div class="field"><label for="name" data-i18n="sy.q2">What should we call you?</label><input id="name" name="name" autocomplete="name" maxlength="90"/></div>
-   <div class="field"><label for="team" data-i18n="sy.q3">FTC team number</label><input id="team" name="FTC team number" inputmode="numeric" maxlength="12"/></div>
-   <div class="field"><label for="country" data-i18n="sy.q5">Which country are you in?</label><input id="country" name="Which country are you in?" autocomplete="country-name" maxlength="60"/></div>
-  </div>
-  <fieldset><legend data-i18n="sy.q4">What do you do on your team?</legend><div class="picks"><label><input type="checkbox" name="What do you do on your team?" value="Driver"/><span data-i18n="sy.driver">Driver</span></label><label><input type="checkbox" name="What do you do on your team?" value="Operator"/><span data-i18n="sy.operator">Operator</span></label><label><input type="checkbox" name="What do you do on your team?" value="Drive coach"/><span data-i18n="sy.dcoach">Drive coach</span></label><label><input type="checkbox" name="What do you do on your team?" value="Builder or CAD"/><span data-i18n="sy.builder">Builder or CAD</span></label><label><input type="checkbox" name="What do you do on your team?" value="Programmer"/><span data-i18n="sy.programmer">Programmer</span></label><label><input type="checkbox" name="What do you do on your team?" value="Mentor or coach"/><span data-i18n="sy.mentor">Mentor or coach</span></label><label><input type="checkbox" name="What do you do on your team?" value="Not on a team yet"/><span data-i18n="sy.noteam">Not on a team yet</span></label><label><input type="checkbox" name="What do you do on your team?" value="Other"/><span data-i18n="sy.other">Other</span></label></div></fieldset>
-  <fieldset><legend data-i18n="sy.q6">What will you play on?</legend><div class="picks"><label><input type="checkbox" name="What will you play on?" value="Laptop or computer"/><span data-i18n="sy.laptop">Laptop or computer</span></label><label><input type="checkbox" name="What will you play on?" value="Phone"/><span data-i18n="sy.phone">Phone</span></label><label><input type="checkbox" name="What will you play on?" value="Tablet"/><span data-i18n="sy.tablet">Tablet</span></label></div></fieldset>
-  <fieldset><legend data-i18n="sy.q7">How will you drive?</legend><div class="picks"><label><input type="checkbox" name="How will you drive?" value="Controller"/><span data-i18n="sy.controller">Controller</span></label><label><input type="checkbox" name="How will you drive?" value="Keyboard"/><span data-i18n="sy.keyboard">Keyboard</span></label><label><input type="checkbox" name="How will you drive?" value="Touch"/><span data-i18n="sy.touch">Touch</span></label></div></fieldset>
-  <fieldset><legend data-i18n="sy.q8">What do you want to try first?</legend><div class="picks"><label><input type="radio" name="What do you want to try first?" value="Ranked"/><span data-i18n="sy.ranked">Ranked</span></label><label><input type="radio" name="What do you want to try first?" value="Split screen with a teammate"/><span data-i18n="sy.split">Split screen with a teammate</span></label><label><input type="radio" name="What do you want to try first?" value="3D replays"/><span data-i18n="sy.replays">3D replays</span></label><label><input type="radio" name="What do you want to try first?" value="Match analysis"/><span data-i18n="sy.analysis">Match analysis</span></label><label><input type="radio" name="What do you want to try first?" value="Practice"/><span data-i18n="sy.practice">Practice</span></label><label><input type="radio" name="What do you want to try first?" value="Online matches (coming next)"/><span data-i18n="sy.online">Online matches (coming next)</span></label></div></fieldset>
-  <fieldset><legend data-i18n="sy.q9">Would you test early versions and report bugs?</legend><div class="picks"><label><input type="radio" name="Would you test early versions and report bugs?" value="Yes"/><span data-i18n="sy.yes">Yes</span></label><label><input type="radio" name="Would you test early versions and report bugs?" value="Maybe"/><span data-i18n="sy.maybe">Maybe</span></label><label><input type="radio" name="Would you test early versions and report bugs?" value="No"/><span data-i18n="sy.no">No</span></label></div></fieldset>
-  <div class="field"><label for="note" data-i18n="sy.q10">Anything you want us to know?</label><textarea id="note" name="Anything you want us to know?" rows="3" maxlength="1200"></textarea></div>
+  <div class="field"><label for="email" data-i18n="sy.q1">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required aria-describedby="status"/></div>
+  <div class="field"><label for="team" data-i18n="sy.q3">FTC team number</label><input id="team" name="FTC team number" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="36789" required aria-describedby="status"/>
+   <div class="picks under"><label><input type="checkbox" id="alumni" name="Team status" value="Alumni"/><span data-i18n="sy.alumni">I’m an alum</span></label><label><input type="checkbox" id="noteam" name="Team status" value="Not on a team"/><span data-i18n="sy.none">I’m not on a team</span></label></div></div>
+  <details class="more"><summary data-i18n="sy.more">Tell us more (optional)</summary>
+   <div class="moreq">
+    <div class="two">
+     <div class="field"><label for="name" data-i18n="sy.q2">What should we call you?</label><input id="name" name="name" autocomplete="name" maxlength="90"/></div>
+     <div class="field"><label for="country" data-i18n="sy.q5">Which country are you in?</label><input id="country" name="Which country are you in?" autocomplete="country-name" maxlength="60"/></div>
+    </div>
+    <fieldset><legend data-i18n="sy.q6">What will you play on?</legend><div class="picks"><label><input type="checkbox" name="What will you play on?" value="Laptop or computer"/><span data-i18n="sy.laptop">Laptop or computer</span></label><label><input type="checkbox" name="What will you play on?" value="Phone"/><span data-i18n="sy.phone">Phone</span></label><label><input type="checkbox" name="What will you play on?" value="Tablet"/><span data-i18n="sy.tablet">Tablet</span></label></div></fieldset>
+    <fieldset><legend data-i18n="sy.q8">What do you want to try first?</legend><div class="picks"><label><input type="radio" name="What do you want to try first?" value="Ranked"/><span data-i18n="sy.ranked">Ranked</span></label><label><input type="radio" name="What do you want to try first?" value="Split screen with a teammate"/><span data-i18n="sy.split">Split screen with a teammate</span></label><label><input type="radio" name="What do you want to try first?" value="3D replays"/><span data-i18n="sy.replays">3D replays</span></label><label><input type="radio" name="What do you want to try first?" value="Match analysis"/><span data-i18n="sy.analysis">Match analysis</span></label><label><input type="radio" name="What do you want to try first?" value="Practice"/><span data-i18n="sy.practice">Practice</span></label><label><input type="radio" name="What do you want to try first?" value="Online matches (coming next)"/><span data-i18n="sy.online">Online matches (coming next)</span></label></div></fieldset>
+    <fieldset><legend data-i18n="sy.q9">Would you test early versions and report bugs?</legend><div class="picks"><label><input type="radio" name="Would you test early versions and report bugs?" value="Yes"/><span data-i18n="sy.yes">Yes</span></label><label><input type="radio" name="Would you test early versions and report bugs?" value="Maybe"/><span data-i18n="sy.maybe">Maybe</span></label><label><input type="radio" name="Would you test early versions and report bugs?" value="No"/><span data-i18n="sy.no">No</span></label></div></fieldset>
+    <div class="field"><label for="note" data-i18n="sy.q10">Anything you want us to know?</label><textarea id="note" name="Anything you want us to know?" rows="3" maxlength="1200"></textarea></div>
+   </div>
+  </details>
+  <label class="agree"><input type="checkbox" id="agree" name="Agreed" value="Yes" required aria-describedby="status"/><span data-i18n="sy.agree">Email me about Scrimyard. I’m 16 or older, or a parent or guardian signing up.</span></label>
   <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"/>
   <button class="go send" id="send" data-i18n="sy.join">Join the waitlist</button>
   <p id="status" role="status"></p>
@@ -146,36 +166,79 @@ textarea{min-height:110px;resize:vertical}
 <script>
 (function(){
 'use strict';
-const T=window.LAMBDA_T||((k,en)=>en),$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-/* ---- waitlist: emailed to the team through Web3Forms, like the grant form ---- */
+/* PASTE YOUR GOOGLE SHEET LINK HERE (see SETUP.md). It ends in /exec.
+   While it is empty, sign-ups are emailed through Web3Forms, as before. */
+const SHEET_URL='';
+
+/* Vietnamese for the lines that are new on this page and not yet in i18n.js */
+const VI={
+ 'sy.quick':'Chúng tôi chỉ cần email và số đội của bạn. Chúng tôi sẽ viết cho bạn khi đến lượt.',
+ 'sy.under16':'Dưới 16 tuổi? Hãy nhờ cha mẹ hoặc người giám hộ đăng ký bằng email của họ.',
+ 'sy.how':'Chúng tôi dùng câu trả lời của bạn như thế nào',
+ 'sy.keep':'Chỉ dùng cho danh sách chờ Scrimyard. Thông tin được thu thập qua Google Sheets và Web3Forms, chỉ ban tổ chức của Lambda Robotics có thể đọc, và không được chia sẻ với bất kỳ ai khác. Chúng tôi sẽ xóa trong vòng 3 tháng sau khi Scrimyard mở cho tất cả mọi người.',
+ 'sy.ask':'Để xem, sửa hoặc xóa câu trả lời của bạn, hãy viết cho',
+ 'sy.alumni':'Tôi là cựu thành viên',
+ 'sy.none':'Tôi không ở trong đội nào',
+ 'sy.more':'Thông tin thêm (không bắt buộc)',
+ 'sy.agree':'Hãy gửi email cho tôi về Scrimyard. Tôi từ 16 tuổi trở lên, hoặc là cha mẹ hay người giám hộ đăng ký.',
+ 'sy.badteam':'Hãy nhập số đội, hoặc chọn một trong hai ô bên dưới.',
+ 'sy.tick':'Hãy đánh dấu ô đồng ý để tham gia.',
+ 'sy.failed2':'Chưa gửi được. Hãy thử lại, hoặc viết cho teamlambdarobotics@gmail.com.'
+};
+const vi=window.LAMBDA_LANG==='vi',base=window.LAMBDA_T||((k,en)=>en);
+const T=(k,en)=>vi&&VI[k]||base(k,en);
+if(vi)document.querySelectorAll('[data-i18n]').forEach(el=>{const v=VI[el.dataset.i18n];if(v)el.textContent=v});
+
+/* ---- waitlist: saved in the team's Google Sheet; Web3Forms is the backup ---- */
 const form=$('waitlist'),email=$('email'),status=$('status'),send=$('send');
-email.addEventListener('input',()=>{email.removeAttribute('aria-invalid');status.textContent=''});
+const team=$('team'),agree=$('agree'),alumni=$('alumni'),noteam=$('noteam');
+const wrong=(el,text)=>{el.setAttribute('aria-invalid','true');status.textContent=text;el.focus()};
+const fine=el=>{el.removeAttribute('aria-invalid');status.textContent=''};
+[email,team,agree].forEach(el=>el.addEventListener('input',()=>fine(el)));
+// alumni may add their old team; without a team there is no number to give
+[alumni,noteam].forEach((el,i)=>el.addEventListener('change',()=>{
+ if(el.checked)[noteam,alumni][i].checked=false;
+ team.disabled=noteam.checked;if(noteam.checked)team.value='';
+ fine(team);
+}));
+// one click on "Join the waitlist" at the top and you can start typing
+document.querySelector('.hero .go').addEventListener('click',e=>{
+ e.preventDefault();email.focus({preventScroll:true});$('join').scrollIntoView();
+});
+async function post(url,type,data){
+ const stop=new AbortController(),t=setTimeout(()=>stop.abort(),20000);
+ try{
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':type,Accept:'application/json'},body:JSON.stringify(data),signal:stop.signal});
+  if(!res.ok||!(await res.json()).success)throw Error('not accepted');
+ }finally{clearTimeout(t)}
+}
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  email.value=email.value.trim();
- if(!email.checkValidity()){
-  email.setAttribute('aria-invalid','true');
-  status.textContent=T('sy.bad','Enter your email address, like name@example.com.');
-  email.focus();return;
- }
+ team.value=team.value.replace(/[\s#]/g,'');
+ if(!email.checkValidity())return wrong(email,T('sy.bad','Enter your email address, like name@example.com.'));
+ if(!noteam.checked&&!(alumni.checked&&!team.value)&&!/^\d{1,6}$/.test(team.value))return wrong(team,T('sy.badteam','Enter your team number, or pick one of the two options below it.'));
+ if(!agree.checked)return wrong(agree,T('sy.tick','Tick the box to join.'));
  const data={};
  // answers go out under the English question, whatever language the page is in
  new FormData(form).forEach((v,k)=>{v=v.trim();if(v)data[k]=data[k]?data[k]+', '+v:v});
- data.access_key=window.LAMBDA_CONFIG.grantKey;
- data.from_name='Scrimyard waitlist';
- data.subject='Scrimyard waitlist: '+(data.name||data.email);
+ data.language=window.LAMBDA_LANG||'en';
+ // a mail to the team: only used when the sheet is not set up or cannot be reached
+ const mail=()=>post('https://api.web3forms.com/submit','application/json',{...data,access_key:window.LAMBDA_CONFIG.grantKey,from_name:'Scrimyard waitlist',subject:'Scrimyard waitlist: '+(data.name||data.email)});
  send.disabled=true;status.textContent=T('sy.sending','Sending…');
  try{
-  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-  if(!res.ok||!(await res.json()).success)throw Error('not accepted');
+  // text/plain, because Google Sheets does not answer the browser's check before a JSON request
+  if(SHEET_URL)await post(SHEET_URL,'text/plain;charset=utf-8',data).catch(mail);
+  else await mail();
   const done=document.createElement('div');done.className='done';done.tabIndex=-1;
   done.innerHTML='<h3>'+T('sy.doneH','You’re on the list.')+'</h3><p>'+T('sy.doneP','We’ll email you when it’s your turn.')+'</p>';
   form.replaceWith(done);done.focus({preventScroll:true});
   done.scrollIntoView({block:'center'});
  }catch(err){
   send.disabled=false;
-  status.textContent=T('sy.failed','That did not send. Check your connection and try again.');
+  status.textContent=T('sy.failed2','That did not send. Try again, or write to teamlambdarobotics@gmail.com.');
  }
 });
 

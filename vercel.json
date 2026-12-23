@@ -1,1 +1,11 @@
-{ "trailingSlash": false }
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "scrimyard.lambdarobotics.org" }],
+      "destination": "https://lambdarobotics.org/scrimyard",
+      "permanent": false
+    }
+  ]
+}

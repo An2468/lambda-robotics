@@ -696,9 +696,7 @@ if(field)field.innerHTML=(cfg.outreach||[]).map(cell).join('');
  // empty, since its submit URL is the same for everyone.
  const live=!!(cfg.grantEndpoint||cfg.grantKey);
  const open=g.open!==false&&!past;
- const dl=$('#grDeadline'),mx=$('#grMax'),label=$('#grStatusLabel');
- if(dl&&g.deadline)dl.textContent=new Date(g.deadline+'T00:00:00')
-   .toLocaleDateString(document.documentElement.lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+ const mx=$('#grMax'),label=$('#grStatusLabel');
  if(mx)mx.textContent=g.typical||'—';
  if(!open&&label){label.textContent=T('gr.mClosed','APPLICATIONS CLOSED');label.closest('.ghero-meta').classList.add('closed')}
  else if(!live&&label){label.textContent=T('gr.mSoon','OPENING SOON');label.closest('.ghero-meta').classList.add('closed')}

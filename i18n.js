@@ -33,6 +33,24 @@ const VI={
  'pk.alt':'Pocket, máy arcade cầm tay màu trắng với cần điều khiển màu cam và màn hình màu nhỏ','pk.stick':'Cần điều khiển',
  'pk.again':'Chơi lại nhé?',
 
+ // --- scrimyard page, and the Projects menu ---
+ 'nav.projects':'DỰ ÁN','pk.navSub':'Workshop làm máy arcade miễn phí',
+ 'sy.nav':'SCRIMYARD','sy.navSub':'Giả lập lái robot FTC miễn phí','sy.h1a':'Lái robot FTC','sy.h1b':'trên trình duyệt.',
+ 'sy.about':'Giả lập lái robot miễn phí cho các đội FTC. Chọn robot và chơi trọn trận BIOBUZZ. Sắp ra mắt.','sy.join':'Vào danh sách chờ','sy.g1':'Tập lái sớm','sy.g1p':'Học lái ngay cả khi robot của bạn chưa lắp xong.',
+ 'sy.g2':'Chơi ở mọi nơi','sy.g2p':'Trên laptop, máy tính hoặc điện thoại. Chia đôi màn hình với đồng đội.','sy.g3':'Xem lại trận đấu','sy.g3p':'Xem lại bằng replay 3D và phân tích trận đấu.',
+ 'sy.own':'Muốn đưa robot của bạn vào game?','sy.ownA':'Nhắn cho Scrimyard trên Instagram','sy.joinP':'Chúng tôi sẽ gửi email khi đến lượt bạn. Chỉ bắt buộc điền email.','sy.under13':'Dưới 13 tuổi? Hãy nhờ phụ huynh hoặc huấn luyện viên điền bằng email của họ.',
+ 'sy.privacy':'Câu trả lời chỉ được dùng cho danh sách chờ Scrimyard và không được chia sẻ. Bạn có thể yêu cầu xóa bất cứ lúc nào.','sy.q1':'Địa chỉ email','sy.q2':'Chúng tôi nên gọi bạn là gì?','sy.q3':'Số đội FTC',
+ 'sy.q4':'Bạn làm gì trong đội?','sy.q5':'Bạn ở quốc gia nào?','sy.q6':'Bạn sẽ chơi trên thiết bị nào?','sy.q7':'Bạn sẽ lái bằng gì?',
+ 'sy.q8':'Bạn muốn thử gì đầu tiên?','sy.q9':'Bạn có muốn thử các bản đầu tiên và báo lỗi không?','sy.q10':'Bạn muốn nhắn gì thêm cho chúng tôi?','sy.driver':'Người lái chính (driver)',
+ 'sy.operator':'Người điều khiển phụ (operator)','sy.dcoach':'Drive coach','sy.builder':'Chế tạo hoặc CAD','sy.programmer':'Lập trình',
+ 'sy.mentor':'Cố vấn hoặc huấn luyện viên','sy.noteam':'Chưa vào đội nào','sy.other':'Khác','sy.laptop':'Laptop hoặc máy tính',
+ 'sy.phone':'Điện thoại','sy.tablet':'Máy tính bảng','sy.controller':'Tay cầm','sy.keyboard':'Bàn phím',
+ 'sy.touch':'Cảm ứng','sy.ranked':'Đấu xếp hạng','sy.split':'Chia đôi màn hình với đồng đội','sy.replays':'Replay 3D',
+ 'sy.analysis':'Phân tích trận đấu','sy.practice':'Luyện tập','sy.online':'Đấu trực tuyến (sắp có)','sy.yes':'Có',
+ 'sy.maybe':'Có thể','sy.no':'Không','sy.bad':'Hãy nhập địa chỉ email, ví dụ ten@example.com.','sy.sending':'Đang gửi…',
+ 'sy.doneH':'Bạn đã có tên trong danh sách.','sy.doneP':'Chúng tôi sẽ gửi email khi đến lượt bạn.','sy.failed':'Chưa gửi được. Hãy kiểm tra kết nối và thử lại.','sy.made':'Thực hiện bởi FTC 36789 Lambda Robotics, Việt Nam.',
+ 'sy.unofficial':'Sản phẩm không chính thức, không liên kết với FIRST.',
+
  // --- build page ---
  'nav.home':'\u2190 TRANG CH\u1ee6','nav.journey':'H\u00c0NH TR\u00ccNH','nav.build':'CH\u1ebe T\u1ea0O',
  'journey.kicker':'03 / H\u00c0NH TR\u00ccNH','journey.h':'\u0110ANG<br>T\u1ea0O N\u00caN.',

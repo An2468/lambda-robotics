@@ -34,7 +34,7 @@ const VI={
  'pk.again':'Chơi lại nhé?',
 
  // --- scrimyard page, and the Projects menu ---
- 'nav.projects':'DỰ ÁN','pk.navSub':'Workshop làm máy arcade miễn phí',
+ 'nav.projects':'DỰ ÁN','fe.nav':'FULL EXTENSION','fe.navSub':'Đố vui FRC và FTC mỗi ngày','pk.navSub':'Workshop làm máy arcade miễn phí',
  'sy.nav':'SCRIMYARD','sy.navSub':'Giả lập lái robot FTC miễn phí','sy.h1a':'Lái robot FTC','sy.h1b':'trên trình duyệt.',
  'sy.about':'Giả lập lái robot miễn phí cho các đội FTC. Chọn robot và chơi trọn trận BIOBUZZ. Sắp ra mắt.','sy.join':'Vào danh sách chờ','sy.g1':'Tập lái sớm','sy.g1p':'Học lái ngay cả khi robot của bạn chưa lắp xong.',
  'sy.g2':'Chơi ở mọi nơi','sy.g2p':'Trên laptop, máy tính hoặc điện thoại. Chia đôi màn hình với đồng đội.','sy.g3':'Xem lại trận đấu','sy.g3p':'Xem lại bằng replay 3D và phân tích trận đấu.',

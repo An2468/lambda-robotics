@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lambdarobotics.org/</loc></url>
-  <url><loc>https://lambdarobotics.org/fullextension</loc></url>
-  <url><loc>https://lambdarobotics.org/scrimyard</loc></url>
-  <url><loc>https://lambdarobotics.org/pocket</loc></url>
-  <url><loc>https://lambdarobotics.org/build.html</loc></url>
-  <url><loc>https://lambdarobotics.org/grants.html</loc></url>
+  <url><loc>https://lambdarobotics.org/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://lambdarobotics.org/fullextension</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://lambdarobotics.org/scrimyard</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://lambdarobotics.org/pocket</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://lambdarobotics.org/build.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://lambdarobotics.org/grants.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

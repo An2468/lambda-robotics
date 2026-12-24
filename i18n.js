@@ -77,7 +77,7 @@ const VI={
  'about.h1':'KHÔNG CHỈ','about.h2':'<i class="muted" style="font-style:normal">CHẾ TẠO.</i>',
  'about.h3':'<em style="font-style:normal;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:9px">VƯƠN LÊN.</em>',
  'about.manifesto':'Mười học sinh tại TP. Hồ Chí Minh. Không chương trình của trường. Không ngân sách. Không xưởng. Chúng tôi tự tìm chỗ, tự học CAD, và chế tạo một con robot thi đấu được. Mùa giải FTC đầu tiên. Chúng tôi sẽ khiến mọi người khó quên.',
- 'about.foot':'Độc lập và tự chủ tài chính. Mọi công cụ và mọi linh kiện đều đến từ mười chúng tôi, và từ những đối tác đồng hành.',
+ 'about.foot':'Lambda Robotics là đội 36789 của FIRST Tech Challenge (FTC), đến từ TP. Hồ Chí Minh, Việt Nam. Chúng tôi độc lập và tự chủ tài chính. Mọi công cụ và mọi linh kiện đều đến từ mười chúng tôi, và từ những đối tác đồng hành.',
  'about.stat1':'THÀNH VIÊN','about.stat2':'SỨ MỆNH CHUNG','about.stat3':'SỰ TÒ MÒ',
 
  'team.kicker':'02 / CON NGƯỜI','team.title':'NHỮNG<br>BỘ ÓC.',

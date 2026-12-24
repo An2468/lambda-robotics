@@ -12,6 +12,18 @@
       "has": [{ "type": "host", "value": "fullextension.lambdarobotics.org" }],
       "destination": "https://lambdarobotics.org/fullextension",
       "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.lambdarobotics.org" }],
+      "destination": "https://lambdarobotics.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "lambda-robotics.vercel.app" }],
+      "destination": "https://lambdarobotics.org/:path*",
+      "permanent": true
     }
   ]
 }

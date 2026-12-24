@@ -83,3 +83,8 @@ The separate Robot showcase section and the hero cube were both removed. Page la
 The daily FRC and FTC trivia game, at lambdarobotics.org/fullextension. `fullextension/index.html` is the whole game; `fullextension/data/` holds the answer lists, the daily schedule (`frc-d*.json`, `ftc-d*.json`, day 1 is 24 December 2026) and the team tables. The data is generated, so don't edit it by hand. Team records come from The Blue Alliance and FTCScout.
 
 `fullextension.lambdarobotics.org` forwards here through `vercel.json`. The subdomain also has to be added under Vercel > Project Settings > Domains, with an A record to 76.76.21.21 in the domain's DNS, the same as `scrimyard`.
+
+## Search engines
+The main address is `https://lambdarobotics.org`, with no `www`. `vercel.json` sends `www` and `lambda-robotics.vercel.app` there, so don't set the opposite redirect in Vercel's Domains settings or the site will loop. Every page has a canonical link to its main address.
+
+When you add a page, give it a title, description and canonical link, and add it to `sitemap.xml`. The 32-character `.txt` file in the root is the IndexNow key, which lets us tell Bing and others about changes. It is meant to be public.

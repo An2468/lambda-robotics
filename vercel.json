@@ -14,15 +14,15 @@
       "permanent": false
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.lambdarobotics.org" }],
-      "destination": "https://lambdarobotics.org/:path*",
+      "destination": "https://lambdarobotics.org/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "lambda-robotics.vercel.app" }],
-      "destination": "https://lambdarobotics.org/:path*",
+      "destination": "https://lambdarobotics.org/$1",
       "permanent": true
     }
   ]

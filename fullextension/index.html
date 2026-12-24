@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Full Extension | Lambda Robotics</title>
+<meta name="description" content="Full Extension is a free daily trivia game for FRC and FTC. Seven prompts, 25 seconds each. The less obvious your answer, the higher your lift launches."/>
+<meta name="theme-color" content="#111b52"/>
+<meta property="og:title" content="Full Extension: daily FRC and FTC trivia"/><meta property="og:description" content="Seven prompts, 25 seconds each. The less obvious your answer, the higher your lift launches."/>
+<meta property="og:url" content="https://lambdarobotics.org/fullextension"/><meta property="og:image" content="https://lambdarobotics.org/assets/fullextension/share.jpg"/><meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<!-- Paths are root-absolute: the page is served at /fullextension, no trailing slash. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#111b52;--p2:#1b2a78;--a:#ffe14a;--a2:#c78a12;--on:#fff;--soft:#b9c6f5;--k:#070a1f}
+:root[data-p=ftc]{--p:#3b1236;--p2:#5c1d49;--a:#ff9f2e;--a2:#b3500f;--soft:#f3c3c0;--k:#16050f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:var(--on);font:400 21px/1.3 "Jersey 20","Courier New",monospace;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Jersey 10","Courier New",monospace;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0 0 12px;max-width:60ch}button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+.w{max-width:1040px;margin:0 auto;padding-inline:18px;width:100%}a{color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:0;margin:4px;padding:6px 18px 10px;background:var(--p2);box-shadow:0 -4px 0 var(--on),0 4px 0 var(--on),-4px 0 0 var(--on),4px 0 0 var(--on),inset 0 -5px 0 rgb(0 0 0/.35);touch-action:manipulation}
+button.go{background:var(--a);color:#14100a;font-family:"Jersey 10",monospace;font-size:30px;line-height:1;box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff,inset 0 -6px 0 var(--a2)}
+button:active{transform:translateY(4px)}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--a);outline-offset:6px}
+.box{background:var(--p);box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff;margin:4px;padding:16px}
+.panel{background:var(--p);position:relative;box-shadow:0 -4px 0 #fff}
+#cv{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="cv" aria-hidden="true"></canvas>
+<style>
+header.w{display:flex;align-items:center;gap:8px;padding-block:12px 8px;position:relative;z-index:3}
+header button{min-height:44px;padding:4px 12px 7px}#home{margin-right:auto}
+.tog{display:flex;margin:4px;box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff}.tog button{margin:0;box-shadow:none;background:var(--p)}.tog [aria-pressed=true]{background:#fff;color:#111}
+</style>
+<header class="w"><button id="home">Home</button><button id="snd" aria-pressed="true">Sound on</button><div class="tog" role="group" aria-label="Program"><button data-prog="frc">FRC</button><button data-prog="ftc">FTC</button></div></header>
+<style>
+.hero{min-height:calc(100svh - 76px);display:flex;flex-direction:column;padding-block:8px 30px}
+.logo{font-size:clamp(76px,25.5vw,210px);line-height:.74;text-shadow:0 5px 0 var(--k),5px 0 0 var(--k),-5px 0 0 var(--k),0 -5px 0 var(--k),5px 12px 0 var(--k)}
+.logo span{display:block;color:var(--a);transform-origin:bottom;animation:ext .7s steps(9) .15s both;margin-top:.1em}@keyframes ext{0%{transform:scaleY(.08)}70%{transform:scaleY(1.22)}100%{transform:none}}
+.hero .box{max-width:460px;margin-top:22px;animation:up .35s steps(5) .55s both}.hero .box p:last-of-type{margin-bottom:14px}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.hero .go{width:calc(100% - 8px);font-size:36px;min-height:60px}.sub{color:var(--soft);font-size:19px}
+.modes{padding-block:30px 40px}.modes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.modes button{width:calc(100% - 8px);height:calc(100% - 8px);text-align:left;padding:14px 16px 18px}.modes h2{font-size:34px;color:var(--a);margin-bottom:4px}.modes span{display:block;line-height:1.35}
+.foot{padding-block:24px 40px;font-size:18px;color:var(--soft)}.foot p{max-width:78ch}
+</style>
+<main id="app"><div class="w"><p>Loading…</p></div></main>
+<div id="fx" aria-live="polite"></div>
+<style>
+.play{display:block;padding-block:2px 30px}.pb{max-width:600px;animation:drop .22s steps(4) both}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.row .px{font-size:26px}
+.bar{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin:4px 0 8px}.bar i{height:14px;background:rgb(255 255 255/.16)}.bar i.f{background:var(--a)}.bar.hot i.f{background:#ff4a4a}
+.pb h1{font-size:clamp(31px,8vw,50px)}.pb h1.long{font-size:clamp(26px,6.7vw,44px)}body.live header{display:none}.play{padding-top:10px}.pb{padding:10px 14px 8px}.pb.hot{animation:hot .5s steps(2) infinite}@keyframes hot{50%{box-shadow:0 -4px 0 #ff4a4a,0 4px 0 #ff4a4a,-4px 0 0 #ff4a4a,4px 0 0 #ff4a4a}}
+.ans{display:flex;gap:10px;margin-top:8px}.ans input{flex:1;height:54px;margin:4px;border:0;border-radius:0;background:#fff;color:#111;padding:0 12px;font-size:21px}
+.tw{background:var(--a);color:#14100a;padding:3px 10px 5px;margin:8px 0 4px;display:inline-block;font-size:22px;line-height:1.15}.tw[hidden]{display:none}.msg{min-height:1.2em;margin:6px 0 2px;line-height:1.15;font-size:19px}.quiet{background:none;box-shadow:none;padding:4px 0;margin:0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.shake{animation:sh .24s steps(4)}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.alt{position:absolute;top:76px;left:0;right:0;text-align:center;font:400 clamp(52px,15vw,96px)/1 "Jersey 10",monospace;text-shadow:0 4px 0 #000,4px 0 0 #000,-4px 0 0 #000,0 -4px 0 #000}
+.slam{position:absolute;top:19%;left:0;right:0;text-align:center;font:400 clamp(62px,19.5vw,190px)/.8 "Jersey 10",monospace;color:var(--c);text-shadow:0 5px 0 #000,5px 0 0 #000,-5px 0 0 #000,0 -5px 0 #000,0 14px 0 #000;animation:slam .3s steps(6) both}
+.slam.sm{top:21%}@keyframes slam{0%{transform:scale(5);opacity:0}55%{transform:scale(.82);opacity:1}75%{transform:scale(1.12)}100%{transform:none}}
+.slam b{display:inline-block;font-weight:400;animation:wave .5s steps(4) infinite alternate}@keyframes wave{to{transform:translateY(-12px)}}
+.card{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 14px 16px}.card .box{max-width:600px;margin-inline:auto;animation:rise .3s steps(6) both}@keyframes rise{from{transform:translateY(110%)}}
+.card h2{font-size:34px}.card .plus{color:var(--a)}.card .go{width:calc(100% - 8px);margin-top:10px}.card p{margin:4px 0 8px;line-height:1.35}
+.endc{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:0 22px}.endc .box{max-width:520px;animation:rise .35s steps(6) both}
+.endc h1{font-size:46px;color:var(--a)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts .go{flex:1 1 200px}
+.list{padding-block:28px 44px}.list ol{list-style:none;margin:0;padding:0}.list li{padding:16px 0;border-top:4px solid var(--p2)}.list h2{font-size:38px;margin-bottom:12px;color:var(--a)}
+.list h3{font-size:27px}.list small{font-size:19px;color:var(--soft);display:block}.meter{height:12px;background:var(--p2);margin:8px 0}.meter i{display:block;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}.grid button{line-height:1.2;padding:6px}.grid .d{background:var(--a);color:#111}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.packs button{text-align:left;font-size:21px;line-height:1.1;font-family:inherit}.packs small{color:inherit;opacity:.85}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.figs b{display:block;font:400 clamp(44px,13vw,80px)/.9 "Jersey 10",monospace;color:var(--a)}
+.hb{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;margin:8px 0}.hb i{height:20px;min-width:4px}
+.ttl{font-size:clamp(58px,15vw,96px);padding-block:40px 22px;text-shadow:0 4px 0 #000,4px 0 0 #000,-4px 0 0 #000,0 -4px 0 #000}
+.pl{display:flex;flex-wrap:wrap;gap:12px;margin:4px 4px 14px}.pl span{padding:4px 10px;background:var(--p2)}.pl .on{background:var(--a);color:#111}.pl .out{opacity:.4;text-decoration:line-through}
+.names{display:grid;gap:8px;max-width:420px;margin-bottom:14px}.names input{height:48px;border:0;border-radius:0;background:#fff;color:#111;padding:0 12px}
+</style>
+<script>
+{
+const URL_='https://lambdarobotics.org/fullextension',START=Date.UTC(2026,11,24),DAY=864e5,SEC=25,READ=3;
+const TIER=['Miss','Kitbot','COTS','Tweaked','Custom','One-off','Unobtainium'],PTS=[0,10,20,35,60,80,100],SQ=['⬛','⬜','🟩','🟦','🟪','🟧','🟨'],TC=['#5b6070','#b9c3d6','#5fe08a','#4fc3ff','#c77bff','#ff9a2e','#ffe14a'],TD=['#33363f','#76809a','#248a4a','#1f6fc0','#7a35c0','#b3500f','#c78a12'];
+const CATS={mix:'Everything',teams:'Teams',winners:'Winners and awards',games:'Games and fields',awards:'Award names',history:'History',tech:'Parts and tech',shop:'Shop and build',code:'Code',events:'Events',people:'People',culture:'Community',expert:'Expert'};
+const CAL=[['2027-01-09','BIOCORE kickoff'],['2027-04-28','FIRST Championship']];
+const $=s=>document.querySelector(s),app=$('#app'),fx=$('#fx'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hot=self.claude?.hot,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={prog:'frc',d:{},n:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('fullext1')||'{}'))}catch{}
+if(!S.d)S.d={};
+const save=()=>{try{localStorage.setItem('fullext1',JSON.stringify(S))}catch{}hot?.snapshot?.(()=>S)};
+const C={};
+const load=f=>C[f]??=fetch('/fullextension/data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()}).catch(e=>{delete C[f];throw e});
+const today=()=>{const d=new Date;return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/DAY)};
+const dstr=(i,o={month:'short',day:'numeric'})=>new Date(START+i*DAY).toLocaleDateString('en-US',{...o,timeZone:'UTC'});
+const m=p=>Math.round(p)+' m',sum=r=>r.reduce((a,x)=>a+PTS[x.t],0);
+const verdict=p=>p>=560?'Einstein':p>=460?'Division winner':p>=360?'Alliance captain':p>=260?'Playoff bound':p>=160?'Quals regular':p>0?'Fresh out of the kit':'Dead on the field';
+/* ---------- matching ---------- */
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/&/g,' and ').replace(/\+/g,'plus').replace(/#/g,'sharp');
+const norm=s=>{const a=fold(s).replace(/^\s*(the|a|an)\s+(?=\S)/,'').replace(/[^\p{L}\p{N}]/gu,'');return a||fold(s).trim()};
+const stem=s=>s.length>3?s.replace(/(?<=[^s])s$/,''):s;
+function dist(a,b,max){if(Math.abs(a.length-b.length)>max)return 99;let p2,p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;lo=Math.min(lo,v)}if(lo>max)return 99;p2=p;p=c}return p[b.length]}
+const tol=n=>n<4?0:n<8?1:n<12?2:n<17?3:4,digs=s=>s.replace(/\D/g,'');
+// how a word sounds, so spelling-by-ear still lands: pnuematik, cheezy, fillips
+const ear=s=>s.replace(/ph/g,'f').replace(/^pn/,'n').replace(/^kn/,'n').replace(/^wr/,'r').replace(/ck|q/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c(?!h)/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/y/g,'i').replace(/ght/g,'t').replace(/(.)\1+/g,'$1').replace(/(?<=.{2})e$/,'');
+// Autocorrect. One slip anywhere is forgiven, first letter included; longer answers get more. Numbers never bend.
+// Short real words are left alone (bell is not a typo of belt), and three-letter answers forgive only an extra or swapped letter,
+// since nearly any three letters are one step from some acronym.
+let WORDS=new Set; // data/words.json: short words from SCOWL (wordlist.aspell.net, copyright Kevin Atkinson, used under its licence) plus the bank's own terms
+const anag=(a,b)=>a.length===b.length&&[...a].sort().join('')===[...b].sort().join('');
+function near(k,keys){const real=k.length<7&&WORDS.has(k);if(k.length<3||real&&k.length<5)return null;const T=tol(k.length),dg=digs(k),ek=ear(k);let best=null,bd=99,tie=false;
+  for(const[x,v]of keys){const n=x.length,df=Math.abs(n-k.length);if(n<3||df>4||digs(x)!==dg)continue;const t=n===3?(k.length===4||anag(k,x)?1:0):n===4?1:Math.max(1,Math.min(T,tol(n)));let d=99;
+    if(t&&df<=t){d=dist(k,x,t);if(d>t)d=99}
+    if(real&&(d!==1||n!==k.length+1))continue; // a real word may only be missing one letter: weigh, weight
+    if(k.length>4&&n>4){const ex=ear(x);if(ex===ek)d=Math.min(d,.5);else if(ek.length>6&&ex.length>6&&ex[0]===ek[0]&&dist(ek,ex,1)===1)d=Math.min(d,1.5)}
+    if(d===99)continue;if(d<bd){bd=d;best=v;tie=false}else if(d===bd&&v!==best){tie=true;if(v[1]<best[1])best=v}}
+  if(best==null&&/^the.{4}/.test(k))return near(k.slice(3),keys);
+  return best==null||tie&&bd>1?null:{v:best,d:bd}}
+// Rewordings: "wire crimper", "crimping tool" and "tool for crimping" are all a crimper.
+// FILL adds nothing; the prompt's own words are treated the same way ("gyro sensor" when sensors were asked for).
+// MOD may be dropped from what was typed, never from the listed answer, so "tape" alone is still not electrical tape.
+const list=t=>new Set(t.split(' ')),FILL=list('tool machine device system kit set part piece component type kind style thing item unit assembly mechanism equipment gear accessory pair of for the a an and with or to in on some my our name used you that'),
+MOD=list('wire hand handheld electric electrical electronic cordless corded battery powered power manual automatic metal metallic plastic rubber wooden wood steel aluminum brass nylon foam fabric leather cardboard paper small big large little mini tiny long short thin thick heavy light duty extra spare backup replacement new old used cheap fancy robot robotic robotics team pit shop workshop safety protective professional industrial standard regular basic normal simple custom homemade digital analog smart rotating spinning moving sliding rolling motorized pneumatic hydraulic left right front rear top bottom inner outer red blue yellow green black white orange clear dual double single triple portable folding magnetic insulated precision fine rough sharp flat round square bench desktop tabletop mounted flexible hard soft strong quick fast slow high low speed torque frc ftc first rev gobilda andymark dewalt milwaukee ryobi makita bosch generic computer laptop onboard main emergency personal cotton disposable reusable rechargeable full whole complete actual real official'),
+SAME={spanner:'wrench',aluminium:'aluminum',colour:'color',coloured:'colored',fibre:'fiber',grey:'gray',metre:'meter',centre:'center',mould:'mold',tyre:'tire',defence:'defense',licence:'license',programme:'program',allen:'hex',philips:'phillips',philip:'phillips',drivetrain:'drive',drivebase:'drive',chassis:'drive',elevator:'lift',gripper:'claw',grabber:'claw',pivoting:'pivot',goggle:'glasse',spectacle:'glasse',optical:'optic',maths:'math',catalogue:'catalog',cellphone:'phone'};
+const root=w=>{w=w.length>3?w.replace(/(?<=[^s])s$/,''):w;w=SAME[w]||w;const m=/^(.{3,}?)(?:ing|er|or|ed)$/.exec(w);return m&&w.length>5?m[1].replace(/([^aeiouls])\1$/,'$1').replace(/e$/,''):w.length>4?w.replace(/e$/,''):w};
+const toks=t=>fold(t).replace(/[’']/g,'').split(/[^\p{L}\p{N}]+/u).filter(Boolean),FR=new Set([...FILL].map(root)),MR=new Set([...MOD].map(root)),SIZE=/^(m\d+|\d+(mm|cm|in|inch|ft|v|volt|amp|awg|t|tooth))$/;
+const sig=a=>[...new Set(a)].sort().join(' ');
+function reword(p,raw,R){if(/starts? with|one word|single word|letters?\b/.test(p.q))return null;
+  const ask=R.ask??=new Set(toks(p.q).map(root)),core=t=>{const a=toks(t).map(root),b=a.filter(w=>!FR.has(w)&&!ask.has(w));return b.length?b:a};
+  if(!R.sg){R.sg=new Map;R.sn=new Map;for(const x of p.x||[])R.sn.set(sig(core(x)),x);for(const[a,t,alt=[]]of p.a)for(const x of[a,...alt]){const k=sig(core(x)),o=R.sg.get(k);if(!o||o[1]>t)R.sg.set(k,[a,t])}}
+  const c=core(raw),full=sig(c);if(R.sg.has(full))return{v:R.sg.get(full)};if(R.sn.has(full))return{no:R.sn.get(full)};
+  const b=c.filter(w=>!MR.has(w)&&!SIZE.test(w)),bk=sig(b);if(b.length&&b.length<c.length){if(R.sg.has(bk))return{v:R.sg.get(bk)};if(R.sn.has(bk))return null}
+  // two listed answers run together ("intake roller", "claw arm"): take the more common one
+  const w=toks(raw);for(let i=1;i<w.length;i++){const x=R.keys.get(stem(norm(w.slice(0,i).join(' ')))),y=R.keys.get(stem(norm(w.slice(i).join(' '))));if(x&&y)return{v:x[1]<y[1]?x:y}}
+  // a slip inside a rewording: "wire crimpr"
+  const left=w.filter(z=>{const q=root(z);return!FR.has(q)&&!MR.has(q)&&!ask.has(q)});if(left.length&&left.length<w.length){const k=norm(left.join(' ')),e=R.keys.get(k)||R.keys.get(stem(k));if(e)return{v:e};if(k.length>4){const f=near(k,R.keys);if(f&&f.d<=1&&!R.not.has(k))return{v:f.v}}}
+  return null}
+function prep(p,teams){if(p.R)return p.R;const R={};
+  if(p.k==='t'){R.tier=new Map;p.a.forEach((ds,t)=>{let n=0;for(const d of ds)R.tier.set(n+=d,t+1)});R.names=new Map;
+    for(const n of R.tier.keys()){const i=teams.ix.get(n);if(i==null)continue;if(!teams.name[i])continue;const k=norm(teams.name[i]);const o=R.names.get(k);if(o==null||R.tier.get(o)<R.tier.get(n))R.names.set(k,n)}
+  }else{R.keys=new Map;R.not=new Map;const put=(x,v)=>{const k=norm(x),s=stem(k);if(!R.keys.has(k))R.keys.set(k,v);if(!R.keys.has(s))R.keys.set(s,v)};for(const[a,t]of p.a)put(a,[a,t]); // real names win over other wordings
+    for(const[a,t,alt=[]]of p.a)for(const x of alt)put(x,[a,t]);
+    for(const x of p.x||[]){const k=norm(x);if(!R.keys.has(k))R.not.set(k,x)}}
+  return p.R=R}
+const tn=(teams,n)=>{const i=teams.ix.get(n);return i==null||!teams.name[i]?'Team '+n:n+' '+teams.name[i]};
+function judge(p,raw,teams){const R=prep(p,teams);let k=norm(raw);if(!k)return{no:'Type an answer first.'};
+  if(p.k==='t'){
+    const q=/^(?:frc|ftc|team|no)*(\d{1,5})$/.exec(k);
+    if(q){const n=+q[1];if(R.tier.has(n))return{t:R.tier.get(n),a:tn(teams,n),key:n};const i=teams.ix.get(n);return{no:i==null?`No team ${n} on record.`:`${n} is ${teams.name[i]||'on record'}${teams.loc[i]?', '+teams.loc[i]:''}. Not a match here.`,pen:1}}
+    const hit=n=>({t:R.tier.get(n),a:tn(teams,n),key:n});
+    let n=R.names.get(k)??R.names.get(norm(raw.replace(/^\s*(?:frc|ftc|team)?\s*\d+\s*/i,'')))??R.names.get(norm(raw.replace(/\s+(?:robotics|robotics team|team|frc|ftc)\s*$/i,'')))??R.names.get(k+'robotics');if(n!=null)return hit(n);
+    const all=teams.by.get(k);if(all){const i=teams.ix.get(all);return{no:`${all} ${teams.name[i]}${teams.loc[i]?', '+teams.loc[i]:''}. Not a match here.`}}
+    const f=near(k,R.names);if(f){const o=near(k,teams.by);if(!o||o.d>=f.d)return{...hit(f.v),fix:1};const i=teams.ix.get(o.v);return{no:`${o.v} ${teams.name[i]}${teams.loc[i]?', '+teams.loc[i]:''}. Not a match here.`}}
+    if(k.length>4){const c=[...R.names].filter(([x])=>x.includes(k));if(c.length===1)return hit(c[0][1])}
+    return{no:`No team called “${raw.trim()}” fits. Try a number.`}
+  }
+  let v=R.keys.get(k)||R.keys.get(stem(k));if(v)return{t:v[1],a:v[0],key:v[0]};
+  const bad=R.not.get(k)||R.not.get(stem(k));if(bad)return{no:`${bad} is real, but it doesn't fit this prompt.`};
+  const f=near(k,R.keys);if(!f||f.d>1){const w=reword(p,raw,R);if(w?.v)return{t:w.v[1],a:w.v[0],key:w.v[0],fix:2};if(w?.no&&!f)return{no:`${w.no} is real, but it doesn't fit this prompt.`}}
+  if(f){const o=near(k,R.not);if(!o||o.d>=f.d)return{t:f.v[1],a:f.v[0],key:f.v[0],fix:1};return{no:`${o.v} is real, but it doesn't fit this prompt.`}}
+  return{no:`“${raw.trim()}” isn't on the list. Try another.`}}
+const teamsOf=prog=>C['T'+prog]??=Promise.all([load(prog+'-teams'),load('words').catch(()=>'')]).then(([d,w])=>{if(w&&!WORDS.size)WORDS=new Set(w.split(' '));const t={name:d.name,loc:d.loc.map(i=>d.places[i]),ix:new Map,by:new Map};let n=0;d.n.forEach((x,i)=>{n+=x;t.ix.set(n,i);const k=d.name[i]&&norm(d.name[i]);if(k&&!t.by.has(k))t.by.set(k,n)});return t}).catch(e=>{delete C['T'+prog];throw e});
+function samples(p,teams){const o=[];const by=t=>p.k==='t'?(()=>{let n=0;return(p.a[t-1]||[]).map(d=>n+=d)})().map(n=>tn(teams,n)):p.a.filter(x=>x[1]===t).map(x=>x[0]);
+  for(const t of[1,4,6,5,3,2]){const l=by(t);if(l.length&&o.length<3)o.push([t,l[(p.q.length*7+t)%l.length]])}return o.sort((a,b)=>a[0]-b[0])}
+
+
+/* ---------- unlimited: questions made on the spot ---------- */
+// Two recipes. Lists: a hand-written prompt plus a twist the answer must obey. Teams: two real records crossed into one question.
+const bare=t=>fold(t).replace(/^\s*(the|a|an)\s+(?=\S)/,'').replace(/[^a-z0-9]/g,''),pickOne=a=>a[Math.random()*a.length|0];
+const NOTWIST=list('any-gcode any-nato-alphabet any-gamepad ftc-gamepad any-core-values any-first-seasons any-screw-drives any-file-formats');
+// a twist is a short code, so the daily schedule can carry one too: s:b = starts with B
+function rule(c,team){const it=team?'Its name':'It',no='it',[k,x]=c.split(':'),X=(x||'').toUpperCase(),K=+x;return{
+  s:[`${it} must start with ${X}`,n=>bare(n)[0]===x,`${no} doesn't start with ${X}`],e:[`${it} must end in ${X}`,n=>bare(n).slice(-1)===x,`${no} doesn't end in ${X}`],
+  h:[`${it} must have the letter ${X} in it`,n=>bare(n).includes(x),`${no} has no ${X}`],n:[`${it} can't have the letter ${X} in it`,n=>!bare(n).includes(x),`${no} has the letter ${X}`],
+  r:[`${it} must start with a letter from ${X[0]} to ${X[1]}`,n=>bare(n)[0]>=x[0]&&bare(n)[0]<=x[1],`${no} doesn't start with ${X[0]} to ${X[1]}`],v:[`${it} must start with a vowel`,n=>/^[aeiou]/.test(bare(n)),`${no} doesn't start with a vowel`],
+  w1:[`${it} must be a single word`,n=>!/[\s\-\/]/.test(n.trim()),`${no} is more than one word`],w2:[`${it} must be two words or more`,n=>/\S[\s\-\/]+\S/.test(n.trim()),`${no} is a single word`],
+  d:[`${it} must have a double letter, like the EE in wheel`,n=>/([a-z])\1/.test(bare(n)),`${no} has no double letter`],
+  le:[`${it} must be ${x} letters or fewer`,n=>bare(n).length<=K,`${no} is longer than ${x} letters`],ge:[`${it} must be ${x} letters or more`,n=>bare(n).length>=K,`${no} is shorter than ${x} letters`]}[k]}
+function twists(names){const f=i=>[...new Set(names.map(n=>bare(n).at(i)).filter(c=>c>='a'))];return[...f(0).map(c=>'s:'+c),...f(0).map(c=>'s:'+c),...[...'bcdfghjkmpquvwxyz'].map(c=>'h:'+c),...[...'aeiorstnl'].map(c=>'n:'+c),'r:af','r:gm','r:ns','r:tz','v','w1','w2','d','le:4','le:5','le:6','ge:8','ge:10','ge:12']}
+// spread the answers over the six tiers. What was common knowledge before (tier 1-2) stays worth 10 or 20; expert answers stay hard.
+const retier=(xs,key,max=2)=>{const o=[...xs].sort((a,b)=>a[1]-b[1]||(key(a[0])%97)-(key(b[0])%97)),N=o.length,ez=o.filter(x=>x[1]<=max).length,cut=[Math.max(1,.1*N),Math.max(3,.3*N),.52*N,.74*N,.92*N,N+1];let t=0;return o.map((x,i)=>{while(t<5&&i>=Math.round(cut[t]))t++;let k=t+1;if(x[1]<=max)k=Math.min(k,2);else if(ez>=3&&x[1]>max+1)k=Math.max(k,3);return[x[0],k]})};
+const code=s=>{let h=7;for(const c of String(s))h=h*31+c.charCodeAt(0)>>>0;return h};
+const asTeams=xs=>{const a=[[],[],[],[],[],[]];for(const[n,t]of xs)a[t-1].push(n);return a.map(l=>{let p=0;return l.sort((x,y)=>x-y).map(n=>{const d=n-p;p=n;return d})})};
+const RULED=/starts? with|single word|one word|letters?\b/;
+const easyIn=v=>v.filter(x=>x[1]<3).length;
+const names=(b,teams)=>b.k==='t'?n=>teams.name[teams.ix.get(n)]:x=>x;
+function twistBy(b,c,teams,hard,top){const T=b.k==='t',nm=names(b,teams),all=T?[...prep(b,teams).tier].filter(([n])=>nm(n)):b.a,[txt,f,why]=rule(c,T),v=all.filter(x=>f(nm(x[0])));
+  if(!hard&&(v.length<8||v.length>.8*all.length||(T&&top?v.filter(x=>top.has(x[0])).length<4:easyIn(v)<4)))return null;const z=retier(v,code);return{q:b.q,tw:txt,k:b.k,c:b.c,b,f,why,m:new Map(z),a:T?asTeams(z):z}}
+function twist(b,teams,top){const T=b.k==='t';if(RULED.test(b.q)||NOTWIST.has(b.s))return null;const n=T?prep(b,teams).tier.size:b.a.length;if(n<12||T&&(n<250||n>2600))return null; // team twists only on broad questions
+  const nm=names(b,teams),tw=twists(T?[...b.R.tier.keys()].slice(0,300).map(nm).filter(Boolean):b.a.map(x=>x[0]));for(let k=0;k<18;k++){const p=twistBy(b,pickOne(tw),teams,0,top);if(p)return p}return null}
+const ORD={with:0,from:1,on:2,whose:3,that:4};
+const clause=p=>{const m=p.k==='t'&&/^Name an? (?:FRC|FTC) team ((with|from|on|whose|that) .+)$/.exec(p.q);return m&&!/ (?:that|whose|on a) /.test(m[1])?{t:m[1],k:m[2]}:null};
+// Crossed records must still hold several famous teams, so there is always a 10 or 20 to be had
+function cross(a,b,prog,teams,top,min=20){const x=a.cl??=clause(a),y=b.cl??=clause(b);if(!x||!y||a===b||x.k===y.k&&x.k!=='that')return null;
+  const nameish=c=>/name/.test(c.t);if(nameish(x)&&nameish(y))return null;
+  const A=prep(a,teams).tier,B=prep(b,teams).tier;if(top){let c=0;for(const n of top)if(A.has(n)&&B.has(n))c++;if(c<5)return null} // cheap test first
+  const[s,l]=A.size<B.size?[A,B]:[B,A],v=[];for(const[n,t]of s)if(l.has(n))v.push([n,t+l.get(n)]);
+  if(v.length<(top?min:8)||v.length>.85*s.size)return null;
+  const[p,q]=ORD[x.k]<=ORD[y.k]?[x,y]:[y,x];return{q:`Name an ${prog.toUpperCase()} team ${p.t}${p.k===q.k?' and ':' '}${q.t}`,k:'t',c:a.c,a:asTeams(retier(v,n=>n,4))}}
+// fresh = prompts held back from the dailies, so only those may appear as they are
+function invent(U,teams){const pool=U.cat==='mix'||U.cat==='expert'?U.bank:U.bank.filter(p=>p.c===U.cat);if(!pool.length)return null;
+  const T0=performance.now();for(let k=0;k<400&&performance.now()-T0<60;k++){const wantT=U.cat==='mix'?Math.random()<.3:null;let b=pickOne(pool);if(wantT!==null&&(b.k==='t')!==wantT)continue;let p=null;const z=Math.random();
+    if(b.k==='t'){if(z<.72){for(let j=0;j<12&&!p;j++)p=cross(b,pickOne(U.teams),U.prog,teams,U.top)}else if(z<.84)p=twist(b,teams,U.top);else if(b.fresh)p=b}
+    else if(z<.8)p=twist(b,teams);else if(b.fresh)p=b;
+    if(!p)continue;const h=code(p.q+(p.tw||''));if(U.seen.has(h))continue;U.seen.add(h);return p}
+  // small topics can run dry: allow a held-back prompt again rather than stop
+  const f=pool.filter(p=>p.fresh);return f.length&&U.dry?pickOne(f):null}
+function check(p,raw,teams){if(!p.tw)return judge(p,raw,teams);const j=judge(p.b,raw,teams);if(!j.t)return j;const t=p.m.get(j.key);if(t)return{...j,t};
+  if(p.k==='l'&&j.fix!==1&&p.f(raw))return j;return{no:`${j.a} would count, but ${p.why}.`}}
+const addBank=(U,l,fresh)=>{for(let p of l){if(p.b)p=p.b;if(U.has.has(p.q))continue;U.has.add(p.q);if(fresh)p.fresh=1;U.bank.push(p);if(p.k==='t'&&clause(p))U.teams.push(p)}};
+
+/* ---------- sound: square waves and noise, made on the spot ---------- */
+let ac=null;
+const au=()=>{if(S.mute)return null;try{ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch{return null}};
+function tone(a,b,d,v=.05,type='square',at=0){const c=au();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,b),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)}
+function boomS(d,v){const c=au();if(!c)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);let h=0;for(let i=0;i<n;i++){if(i%14===0)h=Math.random()*2-1;x[i]=h*(1-i/n)**2}const s=c.createBufferSource(),g=c.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(c.destination);s.start()}
+const sfx={hit:t=>{boomS(.18+t*.07,.08+t*.02);tone(170,38,.3,.09);[0,4,7,12,16,19].slice(0,t).forEach((n,i)=>tone(262*2**(n/12),262*2**(n/12),.16,.035,'square',.05+i*.07))},miss:()=>{tone(220,60,.5,.06,'sawtooth');boomS(.2,.05)},no:()=>tone(140,90,.14,.05),tick:()=>tone(880,880,.05,.03),go:()=>{tone(392,392,.1,.05);tone(784,784,.28,.05,'square',.1)},rise:(t,d)=>tone(90,300+t*190,d,.045,'sawtooth')};
+
+/* ---------- pixel scene ---------- */
+const cv=$('#cv'),g=cv.getContext('2d',{alpha:false}),K=1.2,GR=34,ROOF=156,WH=Math.ceil(700*K+330);
+let PX=3,VW=130,VH=260,bgS=null,bg=null,bg2=null,bgk='';
+const R0=s=>()=>(s=Math.imul(s^s>>>15,2246822519)+0x6D2B79F5|0,((s^s>>>13)>>>0)/4294967296);
+const SKY={frc:[[ROOF,'#58b7ff'],[330,'#2f7df0'],[500,'#2446bd'],[640,'#1d2180'],[760,'#0e0c3d'],[900,'#05050f']],ftc:[[ROOF,'#ffc45c'],[330,'#ff8a35'],[500,'#d8453f'],[640,'#74275f'],[760,'#2b1145'],[900,'#07040f']]};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const FONT={A:'25755',B:'65656',C:'34443',D:'65556',E:'74647',F:'74644',G:'34553',H:'55755',I:'72227',J:'11152',K:'55655',L:'44447',M:'57755',N:'65555',O:'25552',P:'65644',Q:'25573',R:'65655',S:'34216',T:'72222',U:'55557',V:'55552',W:'55775',X:'55255',Y:'55222',Z:'71247',0:'75557',1:'26227',2:'71747',3:'71717',4:'55711',5:'74717',6:'74757',7:'71111',8:'75757',9:'75717','-':'00700','.':'00002',"'":'22000','/':'11244','&':'25257','+':'02720','(':'12221',')':'42224',':':'02020','#':'57575','!':'22202','?':'71202',',':'00024'};
+function txt(c,s,x,y,col,sh='#000'){s=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toUpperCase();for(const[dx,dy,k]of[[1,0,sh],[-1,0,sh],[0,1,sh],[0,-1,sh],[0,0,col]]){c.fillStyle=k;let q=x;for(const ch of s){const f=FONT[ch];if(f)for(let r=0;r<5;r++)for(let b=0;b<3;b++)if(+f[r]&4>>b)c.fillRect(q+b+dx,y+r+dy,1,1);q+=4}}return s.length*4}
+function spr(c,x,y,rows,pal){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(pal[r[i]]){c.fillStyle=pal[r[i]];c.fillRect(x+i,y+j,1,1)}})}
+const LX=()=>VW>210?Math.round(VW*.72):Math.round(VW/2);
+function paintBg(){const key=VW+S.prog+PX;if(key===bgk)return;bgk=key;const r=R0(7),W=VW,ftc=S.prog==='ftc',x0=LX();
+  bg=document.createElement('canvas');bg.width=W;bg.height=WH;const c=bg.getContext('2d'),Y=y=>WH-GR-y;
+  const id=c.createImageData(W,WH),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],st=SKY[S.prog].map(([y,h])=>[y,hex(h)]);
+  for(let y=0;y<WH;y++){const wy=WH-GR-y;let i=0;while(i<st.length-2&&wy>st[i+1][0])i++;const f=Math.max(0,Math.min(1,(wy-st[i][0])/(st[i+1][0]-st[i][0])))*5;
+    for(let x=0;x<W;x++){const q=Math.min(5,Math.floor(f)+(f%1>(B[(y&3)*4+(x&3)]+.5)/16?1:0))/5,o=(y*W+x)*4;for(let k=0;k<3;k++)id.data[o+k]=st[i][1][k]+(st[i+1][1][k]-st[i][1][k])*q;id.data[o+3]=255}}
+  c.putImageData(id,0,0);const F=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(Y(y)-h),w,h)};
+  for(let i=0;i<W*1.6;i++){const y=560+r()*(WH-600);if(r()<(y-540)/260)F(r()*W|0,y,1,1,r()<.2?(ftc?'#ffcf9a':'#a9d4ff'):'#fff')}
+  // moon
+  const mx=W>210?W*.36:W*.2,my=905;for(let y=-26;y<=26;y++)for(let x=-26;x<=26;x++)if(x*x+y*y<660)F(mx+x,my+y,1,1,(x+y*.6<-11&&(x+y&1))||x+y*.6<-20?'#8d93b5':'#e6e9f7');for(const[a,b,s]of[[-8,8,5],[7,-5,7],[9,12,3],[-12,-9,4],[1,3,2]])F(mx+a,my+b,s,s-1,'#b4b9d6');
+  // city
+  for(let L=0;L<2;L++)for(let x=-6;x<W;){const w=9+r()*12|0,h=(L?22:46)+r()*(L?38:62)|0,k=ftc?['#a93a4a','#5a1c46'][L]:['#2b5fd0','#152a7c'][L];F(x,ROOF-6,w,h,k);if(r()<.3)F(x+(w>>1),ROOF+h-6,1,7,k);for(let a=3;a<h-3;a+=4)for(let b=2;b<w-2;b+=3)if(r()<.45)F(x+b,ROOF+a-4,1,2,L?'#ffe58a':ftc?'#ffb27a':'#8fc6ff');x+=w+(r()*3|0)}
+  // arena wall, stands, crowd, truss, banners, roof
+  const wall=ftc?'#2a0f33':'#131a4d',wall2=ftc?'#3a1740':'#1c2566';F(0,0,W,ROOF,wall);for(let x=0;x<W;x+=16)F(x,0,8,ROOF,wall2);
+  for(let k=0;k<6;k++)F(0,26+k*9,W,5,ftc?'#1d0a26':'#0d1238');
+  for(let x=4;x<W;x+=17)if(Math.abs(x+5-x0)>18){const k=r()<.75?'#2f6bff':'#ff4a4a';F(x,98,10,20,k);F(x,98,2,2,wall);F(x+8,98,2,2,wall);F(x+2,108,6,2,'#fff');F(x+3,104,4,2,'#fff')}
+  for(const y of[126,136])F(0,y,W,2,'#8a93b8');for(let x=0;x<W;x+=5)for(let k=0;k<9;k++)F(x+(((x/5)&1)?k*.55:5-k*.55),128+k,1,1,'#6a7298');
+  for(let x=9;x<W;x+=26){F(x,121,6,5,'#30365c');F(x+1,120,4,1,'#fff6c8')}
+  F(0,ROOF-8,W,8,'#4b5280');F(0,ROOF-1,W,2,'#aab2da');F(x0-17,ROOF-8,34,10,wall);
+  c.globalAlpha=.09;for(let x=12;x<W;x+=26)for(let y=0;y<112;y++){const w=4+y*.16|0;F(x-w/2,119-y,w,1,'#fff6c8')}c.globalAlpha=1;
+  F(0,-GR,W,GR,'#5d6377');for(let i=0;i<W*GR/5;i++)F(r()*W|0,-GR+r()*GR,1,1,r()<.5?'#6d7389':'#50566a');F(0,-9,W,2,'#fff');F(0,-2,W,2,'#3a3f52');
+  F(0,0,W,13,'rgba(180,215,255,.16)');F(0,13,W,1,'#cdd6ee');for(let x=2;x<W;x+=22)F(x,0,1,14,'#cdd6ee');F(0,0,W>>1,3,'#e0342f');F(W>>1,0,W,3,'#2f6bff');
+  bgS=document.createElement('canvas');bgS.width=W;bgS.height=300;{const d=bgS.getContext('2d'),q=R0(99);d.fillStyle=SKY[S.prog].at(-1)[1];d.fillRect(0,0,W,300);for(let i=0;i<W*.75;i++){d.fillStyle=['#fff','#fff','#a9d4ff','#ffcf9a'][q()*4|0];d.fillRect(q()*W|0,q()*300|0,1,1)}}
+  bg2=[0,1].map(f=>{const o=document.createElement('canvas');o.width=W;o.height=70;const d=o.getContext('2d'),q=R0(41);for(let k=0;k<6;k++)for(let x=1+(k&1)*2;x<W;x+=5){if(q()<.14){q();q();continue}const s=['#ffd2a6','#c98a5e','#8a5a3c','#f3bd92'][q()*4|0],t=['#ff5a5a','#4f8dff','#ffe14a','#5fe08a','#fff','#ff9a2e'][q()*6|0],up=((x*7+k*3)%4===0)===!!f?1:0,y=56-k*9-up;d.fillStyle=t;d.fillRect(x-1,y+3,4,4);d.fillStyle=s;d.fillRect(x,y,2,3);if(up){d.fillRect(x-2,y+1,1,3);d.fillRect(x+3,y+1,1,3)}}return o})}
+const CL=[['...####.....','.########...','############'],['.....###......','..########.##.','##############','.############.'],['..###..','#######']];
+const Z={st:[],cam:-GR,ct:'ground',f:.36,x:0,lab:0,sh:0,fl:0,flc:'#fff',ps:[],rg:[],hy:0,tl:null,T:0,sag:0,ex:0,dk:0,cvel:0,cheer:0,broke:0};
+const top=()=>19+Z.st.reduce((a,s)=>a+s.h,0)*K;
+const burst=(n,x,y,c,v=60,up=0)=>{for(let i=0;i<n&&Z.ps.length<420;i++){const a=Math.random()*6.283,s=v*(.25+Math.random());Z.ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s+up,l:.4+Math.random()*.7,c:Array.isArray(c)?c[Math.random()*c.length|0]:c,s:1+(Math.random()*2.4|0)})}};
+function size(){const w=innerWidth,h=innerHeight;PX=w<560?3:w<1000?4:5;VW=Math.ceil(w/PX);VH=Math.ceil(h/PX);cv.width=VW;cv.height=VH;bgk='';Z.x=0}
+let lt=0;
+function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-lt)/1e3||0);lt=now;if(document.hidden)return;if(Z.stop>0){Z.stop-=dt;dt=0}Z.T+=dt;step(dt);draw()}
+function step(dt){const tl=Z.tl;if(tl){tl.t+=dt;tl.f(tl.t)}
+  const tp=top(),tg=Z.ct==='ground'?-GR:Z.ct==='man'?Z.cam:Math.max(-GR,tp-Z.f*VH);const o=Z.cam;if(dt)Z.cam+=(tg-Z.cam)*(1-Math.exp(-dt*9));Z.cvel=dt?(Z.cam-o)/dt:Z.cvel;
+  Z.sh*=Math.exp(-dt*6);if(Z.sh<.3)Z.sh=0;Z.fl=Math.max(0,Z.fl-dt*3.2);Z.cheer=Math.max(0,Z.cheer-dt);
+  for(const p of Z.ps){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=(p.g??130)*dt;p.vx*=1-dt*1.4;p.l-=dt}Z.ps=Z.ps.filter(p=>p.l>0);
+  for(const r of Z.rg){r.r+=dt*r.v;r.l-=dt}Z.rg=Z.rg.filter(r=>r.l>0)}
+function draw(){paintBg();const sx=Z.sh?Math.round((Math.random()-.5)*2*Z.sh):0,sy=Z.sh?Math.round((Math.random()-.5)*2*Z.sh):0,cam=Math.round(Z.cam),Y=y=>VH-(y-cam)+sy,F=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x)+sx,Math.round(Y(y))-h,w,h)},T=Z.T;
+  g.fillStyle='#05050f';g.fillRect(0,0,VW,VH);if(sx)g.drawImage(bg,0,Math.round(Y(WH-GR)));g.drawImage(bg,sx,Math.round(Y(WH-GR)));
+  // past the drawn sky: stars forever, with a planet every so often
+  for(let k=Math.max(0,Math.floor((cam-(WH-GR))/300));WH-GR+k*300<cam+VH+20;k++){const y0=WH-GR+k*300;g.drawImage(bgS,sx,Math.round(Y(y0+300)));const h=code('p'+k),R=9+h%17,px=(h>>5)%2?VW*.16:VW*.84,py=y0+150,C=[['#d8653f','#8e3320'],['#e6c27a','#a87b34'],['#6fd6c9','#2a7f86'],['#7f8cff','#3b3fa8'],['#f0a0c8','#94467a']][h%5];
+    for(let y=-R;y<=R;y++){const w=Math.round(Math.sqrt(R*R-y*y));F(px-w,py+y,w*2,1,C[(y+R)%7<2||y<-R*.45?1:0])}if(h%3===0){F(px-R-7,py,R*2+14,1,'#fff');F(px-R-4,py-1,R*2+8,1,C[1])}}
+  if(Y(80)<VH+70){g.drawImage(bg2[(T*(Z.cheer>0?9:2)|0)&1],sx,Math.round(Y(26))-52)}
+  // sky life
+  for(let i=0;i<13;i++){const c=CL[i%3],y=262+i*24,sp=3+(i*7%5),x=((i*53+T*sp)%(VW+34))-17,py=Y(y+(y-cam-VH/2)*.12);if(py<-9||py>VH+9)continue;spr(g,Math.round(x)+sx,Math.round(py),c,{'#':S.prog==='ftc'?(y<420?'#fff0dc':'#f0a59a'):(y<420?'#fff':'#a9c4ff')})}
+  {const bx=(T*14)%(VW+40)-20;spr(g,Math.round(VW-bx),Math.round(Y(300)),[(T*5|0)&1?'#...#':'.....',(T*5|0)&1?'.#.#.':'##.##','..#..'],{'#':'#20264a'});spr(g,Math.round(bx),Math.round(Y(476)),['#.....#......','##....##.....','############.','#############','.....##......'],{'#':'#e9edf9'});
+   const sx2=((T*7)%(VW+60))-30;spr(g,Math.round(sx2),Math.round(Y(742)),['###..#..###','###.###.###','#########.#','###.###.###','###..#..###'],{'#':'#8fb7ff'});
+   spr(g,Math.round(VW*.8+Math.sin(T)*3),Math.round(Y(830)+Math.sin(T*1.3)*3),['..####..','.#oooo#.','.#oooo#.','########','#.####.#','..####..','..#..#..'],{'#':'#f2f4ff',o:'#2f6bff'})}
+  for(let i=0;i<14;i++){const y=600+i*31%430,x=i*47%VW;if((T*2+i)%4<1)F(x,y+4,1,1,'#fff'),F(x-1,y+3,3,1,'#fff'),F(x,y+2,1,1,'#fff')}
+  // speed lines
+  const v=Math.abs(Z.cvel);if(v>110&&!RM){g.globalAlpha=Math.min(.55,v/900);for(let i=0;i<Math.min(26,v/22);i++){const l=8+Math.random()*v/14|0;g.fillStyle='#fff';g.fillRect(Math.random()*VW|0,Math.random()*VH|0,1,l)}g.globalAlpha=1}
+  // robot and lift
+  const jit=Z.ex?Math.round((Math.random()-.5)*Z.ex):0,cx=LX()+Z.x+jit;let y=17-Z.sag*.3;
+  const out=(x,y0,w,h,k)=>{F(x-1,y0-1,w+2,h+2,'#05060f');F(x,y0,w,h,k)};
+  const bb=S.prog==='ftc'?'#e0342f':'#2f6bff';
+  if(Z.dk){g.globalAlpha=Z.dk;g.fillStyle='#02030c';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
+  let i=0;const lbl=[];for(const s of Z.st){const h=Math.round(s.h*K),w=Math.max(10,24-i*2),x=cx-(w>>1);i++;if(h<1)continue;const c=TC[s.t],d=TD[s.t],a=Math.max(0,Math.floor(cam-y)-4),b=Math.min(h,cam+VH-y+4);
+    if(b>a){F(x-1,y+a,4,b-a,'#05060f');F(x+w-3,y+a,4,b-a,'#05060f');F(x,y+a,2,b-a,c);F(x+w-2,y+a,2,b-a,c);F(x+1,y+a,1,b-a,d);F(x+w-1,y+a,1,b-a,d);const n=w-5;for(let q=a|0;q<b;q++){const u=q%(n*2),p=u<n?u:n*2-u;F(x+2+p,y+q,2,1,d)}
+      F(x-1,y+h-4,w+2,4,'#05060f');F(x,y+h-3,w,2,c)}
+    if(Z.lab>.0&&s.l)lbl.push([s,y+h/2,x+w]);y+=h}
+  out(cx-17,5,34,10,bb);F(cx-17,13,34,1,'#ffffff55');txt(g,S.prog,cx-5+sx,Math.round(Y(12)),'#fff',bb);out(cx-12,15,24,3,'#c9d0e4');
+  for(const k of[-13,-2,9]){out(cx+k,0,5,5,'#20222c');F(cx+k+((T*(Z.ex?18:3)|0)&1?1:3),1+((T*(Z.ex?18:3)|0)&1),1,1,'#9aa3c0')}
+  y=top()-Z.sag;const tc=Z.glow||'#ffe14a',o=Z.open?3:0;out(cx-8,y,16,4,'#e8ecf8');out(cx-8-o,y+3,3,8,'#c9d0e4');out(cx+5+o,y+3,3,8,'#c9d0e4');F(cx-6-o,y+10,2,2,'#c9d0e4');F(cx+4+o,y+10,2,2,'#c9d0e4');
+  const pu=(T*6|0)&1;F(cx-3,y+4,6,6,'#05060f');F(cx-2,y+4,4,6,tc);F(cx-3,y+5,6,4,tc);F(cx-1,y+7,2,2,'#fff');if(Z.ex){F(cx-6-pu,y+7,2,1,tc);F(cx+4+pu,y+7,2,1,tc);F(cx,y+12+pu,1,2,tc)}
+  for(const[s,ly,x]of lbl){const py=Math.round(Y(ly));if(py>-8&&py<VH+8){F(x+3,ly,6,1,'#fff');txt(g,s.l,x+11+sx,py-3,TC[s.t]);txt(g,'+'+PTS[s.t],x+11+sx,py+4,'#fff')}}
+  for(const r of Z.rg){g.fillStyle=r.c;const n=Math.max(12,r.r*2|0);for(let k=0;k<n;k++){const a=k/n*6.283;g.fillRect(Math.round(r.x+Math.cos(a)*r.r)+sx,Math.round(Y(r.y)+Math.sin(a)*r.r),2,2)}}
+  for(const p of Z.ps)F(p.x,p.y,p.s,p.s,p.l<.18?'#fff':p.c);
+  if(Z.fl>0){g.globalAlpha=Math.min(.85,Z.fl);g.fillStyle=Z.flc;g.fillRect(0,0,VW,VH);g.globalAlpha=1}}
+const impact=t=>{const x=LX()+Z.x,y=top()+6;if(!RM){Z.sh=[0,3,4,6,8,11,16][t];Z.stop=.05+t*.012;Z.fl=[0,.15,.2,.3,.45,.65,.85][t];Z.flc=t>4?TC[t]:'#fff';burst(12+t*16,x,y,[TC[t],TD[t],'#fff'],50+t*22);for(let k=0;k<Math.ceil(t/2);k++)Z.rg.push({x,y,r:4+k*7,v:90+t*30,l:.35+t*.06,c:TC[t]});if(t===6)for(let k=0;k<90;k++)Z.ps.push({x:Math.random()*VW,y:Z.cam+VH+Math.random()*60,vx:0,vy:-30-Math.random()*50,g:10,l:2+Math.random()*1.5,c:TC[1+Math.random()*6|0],s:2})}if(!RM){cv.style.transformOrigin=`${x/VW*100}% 50%`;cv.animate?.([{transform:`scale(${1.04+t*.035})`},{transform:'scale(1)'}],{duration:220+t*40,easing:'steps(7)'});fx.animate?.([{transform:`translate(${t*2}px,${-t*3}px)`},{transform:`translate(${-t*2}px,${t*2}px)`},{transform:'none'}],{duration:240,easing:'steps(4)'})}Z.cheer=2;sfx.hit(t);navigator.vibrate?.(20+t*18)};
+const eo=x=>x>=1?1:1-2**(-10*x);
+/* one answer: charge, blast, impact */
+function shoot(t,l,onAlt,onHit,done){const s={t,h:0,l},H=PTS[t],b0=Z.st.reduce((a,x)=>a+x.h,0);Z.st.push(s);Z.ct='top';Z.f=.5;Z.glow=TC[t];
+  if(!t){Z.f=.45;const cx=LX();sfx.miss();Z.open=1;let k=0;return run(RM?.05:.9,x=>{Z.sag=Math.sin(Math.min(1,x*1.3)*3.14)*9;Z.ex=x<.6?3:0;if(!RM&&k++%3===0)Z.ps.push({x:cx+Math.random()*14-7,y:top(),vx:Math.random()*16-8,vy:18,g:-20,l:.8,c:['#5b6070','#8a90a3','#3a3d48'][k%3],s:3})},()=>{Z.sag=Z.ex=0;Z.open=0;onHit();done()})}
+  const c=RM?0:.22+t*.07,d=RM?.01:.42+t*.09;let phase=0,br=0;
+  run(c+d+.02,(x,s0)=>{if(s0<c){Z.ex=2+t*.6;Z.dk=Math.min(1,s0/c)*(.16+t*.09);if(Math.random()<.7)burst(1+t/2|0,LX()+Math.random()*24-12,top(),[TC[t],'#fff'],26)}else{Z.dk=0;if(!phase){phase=1;sfx.rise(t,d);Z.ex=1;burst(8+t*4,LX(),top(),['#fff',TC[t]],70)}const a=top();s.h=H*eo((s0-c)/d);const b=top();if(a<ROOF&&b>=ROOF&&!br&&!RM){br=1;Z.sh=Math.max(Z.sh,7);boomS(.25,.12);burst(46,LX(),ROOF,['#4b5280','#aab2da','#8a93b8','#fff'],110,40)}if(!RM&&b-a>.5)burst(2,LX(),a,[TC[t],TD[t]],22);onAlt(b0+s.h)}},()=>{s.h=H;Z.ex=0;onAlt(b0+H);impact(t);onHit();run(RM?0:.55,()=>{},done)})}
+function run(d,f,end){Z.tl={t:0,f:t=>{if(t>=d){Z.tl=null;f(1,d);end?.()}else f(t/d,t)},skip:()=>{Z.tl=null;f(1,d);end?.()}}}
+/* the end of a round: drop to the floor, then ride the whole lift */
+function ride(onAlt,done){const tot=Z.st.reduce((a,s)=>a+s.h,0);Z.lab=1;Z.x=-Math.round(VW*(VW>210?.12:.3));Z.ct='man';const c0=Z.cam,ce=Math.max(-GR,top()-VH*.5),D=RM?.02:Math.min(6,1.1+tot/260);let n=-1;
+  run(RM?.01:.55,x=>{Z.cam=c0+(-GR-c0)*(1-(1-x)**3);Z.cvel=x<1?-600*(1-x):0},()=>run(D,x=>{const e=x<.5?2*x*x:1-(-2*x+2)**2/2,a=Z.cam;Z.cam=-GR+(ce+GR)*e;Z.cvel=(ce+GR)/D*4*Math.min(x,1-x);const h=tot*e;onAlt(h);let q=0,i=0;for(const s of Z.st){q+=s.h;if(h>=q-.5)i++;else break}if(i>n){if(n>=0&&Z.st[i-1]?.h)tone(300+i*90,300+i*90,.08,.04);n=i}},()=>{Z.ct='man';Z.cvel=0;onAlt(tot);const t=tot>=560?6:tot>=460?5:tot>=360?4:tot>=260?3:tot>=160?2:1;if(tot)impact(t);done()}))}
+const setLift=r=>{Z.st=r.map(x=>({t:x.t,h:PTS[x.t],l:clip(x.a)}));Z.dk=0;Z.lab=0;Z.x=0;Z.ps=[];Z.tl=null;Z.sag=Z.ex=Z.open=0;Z.glow=null};
+const clip=s=>{const n=Math.floor((VW>210?VW*.38-26:VW*.62)/4);s=String(s||'');return s.length>n?s.slice(0,n-2).trim()+'..':s};
+addEventListener('resize',size);size();Z.st=[];
+addEventListener('pointerdown',e=>{if(Z.tl&&G?.anim&&!e.target.closest('button'))Z.tl.skip()});
+
+/* ---------- views ---------- */
+let G=null,raf=0,cd=0,again='mix',view='home';
+const paint=h=>{document.body.classList.remove('live');cancelAnimationFrame(raf);clearInterval(cd);fx.innerHTML='';app.innerHTML=h;scrollTo(0,0)};
+const setProg=p=>{S.prog=p;document.documentElement.dataset.p=p;for(const b of document.querySelectorAll('.tog button'))b.setAttribute('aria-pressed',b.dataset.prog===p);save()};
+const kd=(i,p=S.prog)=>p+i;
+const calm=(st=[])=>{setLift(st);Z.ct='ground';Z.f=.36};
+const fail=()=>paint('<div class="w"><h1 class="ttl">That didn’t load</h1><div class="box"><p>Check your connection, then try again.</p><button class="go" data-go="home">Try again</button></div></div>');
+const wait=t=>paint(`<div class="w"><p class="box" style="display:inline-block">${t}</p></div>`);
+const count=p=>p.k==='t'?p.a.reduce((a,x)=>a+x.length,0):p.a.length;
+function home(){const i=today(),r=S.d[kd(i)],done=r?.done;calm(done?r.res:[{t:2,a:''}]);
+  const next=CAL.filter(c=>S.prog==='frc'||!c[1].startsWith('BIOCORE')).map(([d,n])=>[Math.round((Date.parse(d)-START)/DAY)-i,n]).find(x=>x[0]>=0);
+  paint(`<div class="w hero"><h1 class="logo">Full<span>Extension</span></h1><div class="box"><p>${done?`You reached <b>${m(sum(r.res))}</b> today. Next lift in <span id="cd"></span>.`:'Seven prompts, 25 seconds each. Any correct answer counts. The less obvious it is, the harder your lift launches.'}</p>
+  <p class="sub">${S.prog.toUpperCase()}, ${dstr(i,{weekday:'long',month:'long',day:'numeric'})}.${next?` ${next[0]?next[0]+(next[0]===1?' day':' days')+' to '+next[1]:next[1]+' is today'}.`:''}</p>
+  <button class="go" data-go="daily">${done?'See your lift':r?'Finish lift '+(i+1):'Start lift '+(i+1)}</button></div></div>
+  <div class="panel"><div class="w modes"><ul>
+  <li><button data-go="unlimited"><h2>Unlimited</h2><span>Endless questions, made as you play. See how far past the Moon you get.</span></button></li>
+  <li><button data-go="practice"><h2>Practice</h2><span>A seven-prompt lift on the topic you pick. Never spoils a daily.</span></button></li>
+  <li><button data-go="battery"><h2>Hot Battery</h2><span>Pass one phone around the pit. Answer before the battery dies.</span></button></li>
+  <li><button data-go="archive"><h2>Past lifts</h2><span>Play the days you missed.</span></button></li>
+  <li><button data-go="record"><h2>Your record</h2><span>Streak, best height and where your answers land.</span></button></li></ul>
+  <h2 style="margin-top:30px">How high each answer goes</h2><div>${[1,2,3,4,5,6].map(t=>`<div class="hb"><span>${TIER[t]}</span><i style="width:${PTS[t]}%;background:${TC[t]}"></i><b>${PTS[t]}</b></div>`).join('')}</div></div>
+  <div class="w foot"><p>Made by <a href="/">Lambda Robotics</a>, FTC 36789. Fan-made, and not affiliated with or endorsed by FIRST. Team, event and award records come from <a href="https://www.thebluealliance.com">The Blue Alliance</a> and <a href="https://ftcscout.org">FTCScout</a>, collected December 2026. Rarity is estimated from how prominent each answer is, not from live player counts.</p></div></div>`);tick();const p=S.prog;setTimeout(()=>{teamsOf(p).catch(()=>{});dayPrompts(i,p).catch(()=>{})},400)}
+function tick(){const e=$('#cd');if(!e)return;const f=()=>{const n=new Date,t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,h=Math.floor(t/36e5),q=Math.floor(t/6e4)%60;e.textContent=h?`${h} h ${q} min`:`${q} min`};f();cd=setInterval(f,2e4)}
+
+// a list prompt points at a shared answer list; turn it back into answers with tiers
+const fill=async(l,prog)=>{const[a,b]=await Promise.all([load('any-sets'),load(prog+'-sets')]);for(const p of l)if(p.v&&!p.a){p.a=[];p.x=[];(b[p.s]||a[p.s]).forEach((w,i)=>{const t=+p.v[i];t?p.a.push([w[0],t,w.slice(1)]):p.x.push(...w.slice(0,6))});if(p.tc&&!p.tw)Object.assign(p,twistBy({q:p.q,k:'l',c:p.c,s:p.s,a:p.a,x:p.x},p.tc,null,1))}return l};
+async function dayPrompts(i,prog){const ix=await load(prog+'-index');if(i<0||i>=ix.days)return null;const c=await load(prog+'-d'+Math.floor(i/ix.per));return fill(c[i%ix.per],prog)}
+let tok=0;
+async function startDay(i){const prog=S.prog,k=kd(i),me=++tok;wait('Setting up the field…');
+  try{const[ps,teams]=await Promise.all([dayPrompts(i,prog),teamsOf(prog)]);if(me!==tok)return;
+    if(!ps)return paint('<div class="w"><h1 class="ttl">No lift here</h1><div class="box"><p>The calendar doesn’t cover this day. Practice still works.</p><button class="go" data-go="practice">Go to practice</button></div></div>');
+    const s=S.d[k]??={res:[]};G={mode:'day',i,prog,ps,teams,res:s.res,s,title:`Lift ${i+1}`};
+    if(s.done){setLift(s.res);Z.ct='top';return result(1)}begin()}catch(e){console.error(e);fail()}}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+async function pool(prog,cat,n,ok=()=>true){const ix=await load(prog+'-index'),out=[],seen=new Set;const cs=cat==='mix'?shuffle(Object.keys(ix.pool).filter(c=>c!=='expert')):[cat];
+  for(let q=0;out.length<n&&q<24;q++){const c=cs[q%cs.length],k=Math.random()*ix.pool[c].chunks|0,l=await load(`${prog}-p-${c}-${k}`);await fill(l,prog);const f=shuffle(l.filter(p=>!seen.has(p.q)&&ok(p)));const take=cat==='mix'?1:n-out.length;for(const p of f.slice(0,take)){seen.add(p.q);out.push(p)}}return fill(out,prog)}
+async function startPractice(cat){const prog=S.prog,me=++tok;wait('Pulling prompts…');try{const[ps,teams]=await Promise.all([pool(prog,cat,7),teamsOf(prog)]);if(me!==tok)return;again=cat;G={mode:'practice',cat,prog,ps,teams,res:[],title:'Practice'};begin()}catch(e){console.error(e);fail()}}
+function begin(){setLift(G.res);Z.ct='top';Z.f=.36;if(!RM){Z.fl=.7;Z.flc='#fff';Z.sh=5;Z.cheer=3}sfx.go();ask()}
+
+function ask(){const g=G,n=g.res.length;if(g.U&&n>=g.ps.length){let x=invent(g.U,g.teams);if(!x){g.U.seen.clear();g.U.dry=1;x=invent(g.U,g.teams);g.U.dry=0}if(x)g.ps.push(x);moreBank(g.U)}if(n>=g.ps.length)return finish();const p=g.ps[n];g.rd=p.tw?READ+1.5:READ;Z.f=.3;Z.glow=null;$('#card')?.remove();fx.innerHTML='';
+  if(g.s){if(g.s.at!==n){g.s.at=n;g.s.t0=Date.now()}g.t0=g.s.t0;save()}else g.t0=Date.now();g.live=true;g.anim=false;g.pen=0;g.sec=99;
+  if(!$('#pin')){paint(`<div class="w play"><div class="box pb" id="pb"><div class="row"><span id="pn"></span><span class="px" id="ph"></span></div><div class="bar" id="tb">${'<i></i>'.repeat(25)}</div><h1 id="pq" aria-live="polite"></h1><p class="tw" id="tw" hidden></p>
+  <p class="msg" id="ms"></p><form class="ans" id="af"><input id="pin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer"><button class="go">Go</button></form>
+  <div class="row"><button class="quiet" id="ps">Pass on this one</button><button class="quiet" id="ev">End run</button></div></div></div>`);
+    $('#af').addEventListener('submit',e=>{e.preventDefault();if(G?.live)submit()});$('#ps').onclick=()=>G?.live&&land({t:0,a:''});$('#ev').onclick=()=>G?.U?stopRun():go('home')}
+  const b=$('#pb');b.hidden=false;b.classList.remove('hot','shake');b.style.animation='none';void b.offsetWidth;b.style.animation='';
+  $('#pn').textContent=g.U?`Unlimited, #${n+1}${g.st>1?`, streak ${g.st}`:''}`:`${g.title}, ${n+1} of ${g.ps.length}`;$('#ev').textContent=g.U?'End run':'Leave';$('#pq').classList.toggle('long',p.q.length>52||!!p.tw&&p.q.length>38);document.body.classList.add('live');$('#tw').hidden=!p.tw;$('#tw').textContent=p.tw||'';$('#ph').textContent=m(sum(g.res));$('#pq').textContent=p.q;$('#ms').textContent=p.k==='t'?'Team number or name. Wrong number: 3 seconds lost.':'';
+  const f=$('#pin');f.value='';f.focus({preventScroll:true});cancelAnimationFrame(raf);loop()}
+function loop(){const g=G;if(!g?.live)return;const e=(Date.now()-g.t0)/1e3-g.rd+g.pen,b=$('#tb');if(!b)return;
+  const n=e<0?Math.ceil((e+g.rd)/g.rd*SEC):Math.max(0,Math.ceil(SEC-e));if(n!==g.sec){const was=g.sec;g.sec=n;[...b.children].forEach((x,i)=>x.classList.toggle('f',i<n));const h=e>0&&n<=5;b.classList.toggle('hot',h);$('#pb').classList.toggle('hot',h);if(h&&was!==99&&n)sfx.tick()}
+  if(e>=SEC){const v=$('#pin').value,j=v.trim()&&check(g.ps[g.res.length],v,g.teams);return land(j&&j.t?{...j,raw:v.trim()}:{t:0,a:'',late:1})}raf=requestAnimationFrame(loop)}
+function submit(){const g=G,f=$('#pin'),j=check(g.ps[g.res.length],f.value,g.teams);if(j.t)return land({...j,raw:f.value.trim()});
+  $('#ms').textContent=j.no;if(j.pen)g.pen+=3;f.select();sfx.no();if(!RM)Z.sh=3;const a=$('#af');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function land(j){const g=G,p=g.ps[g.res.length];g.live=false;g.anim=true;cancelAnimationFrame(raf);const was=sum(g.res);g.res.push({t:j.t,a:j.a});if(g.s)save();if(g.U){g.st=j.t?(g.st||0)+1:0;const u=S.un??={};u.n=(u.n||0)+1;u.streak=Math.max(u.streak||0,g.st);u.best=Math.max(u.best||0,sum(g.res));u.seen=[...g.U.seen].slice(-500);save()}
+  $('#pin').blur();$('#pb').hidden=true;document.body.classList.remove('live');fx.innerHTML=`<div class="alt" id="al">${m(was)}</div>`;const al=$('#al');
+  shoot(j.t,clip(j.a),h=>{al.textContent=m(h)},()=>{if(G!==g)return;const w=j.t?TIER[j.t]:j.late?'Time!':'Passed';fx.insertAdjacentHTML('beforeend',`<div class="slam${w.length>9?' sm':''}" style="--c:${TC[j.t]==='#5b6070'?'#c5c9d6':TC[j.t]};${w.length>9?'font-size:clamp(58px,17vw,170px)':''}">${j.t===6?[...w].map((c,i)=>`<b style="animation-delay:${i*60}ms">${c}</b>`).join(''):w}</div>`)},()=>{if(G!==g)return;g.anim=false;
+    const last=!g.U&&g.res.length>=g.ps.length,ex=samples(p,g.teams).filter(x=>x[1]!==j.a);
+    $('#card')?.remove();app.insertAdjacentHTML('beforeend',`<div class="card" id="card"><div class="box"><h2>${j.t?`${esc(j.a)} <span class="plus">+${PTS[j.t]}</span>`:'The lift stays put'}</h2>${j.fix?`<p>${j.fix>1?`“${esc(j.raw.slice(0,40))}” counts as this`:`Autocorrected from “${esc(j.raw.slice(0,40))}”`}</p>`:''}<p class="sub">Also good: ${ex.map(x=>`${esc(x[1])} (${PTS[x[0]]})`).join(', ')}</p><button class="go" id="nx">${last?'Ride your lift':'Next prompt'}</button>${g.U?`<button class="quiet" id="en">End run and ride the lift</button>`:''}</div></div>`);if(g.U)$('#en').onclick=stopRun;$('#nx').onclick=ask;g.nt=Date.now()})}
+addEventListener('keydown',e=>{if(e.key!=='Enter'||!G||G.live)return;if(G.anim)Z.tl?.skip();else if($('#nx')&&Date.now()-G.nt>150&&document.activeElement!==$('#nx')){e.preventDefault();ask()}});
+const stopRun=()=>{const g=G;if(!g?.U||g.anim)return;g.live=false;cancelAnimationFrame(raf);if(!g.res.length)return go('unlimited');g.ps.length=g.res.length;$('#pin')?.blur();finish()};
+function finish(){const g=G;if(g.s&&!g.s.done){g.s.done=1;if(g.i===today())g.s.on=1;save()}app.innerHTML='';fx.innerHTML='<div class="alt" id="al"></div>';g.anim=true;const al=$('#al');ride(h=>{al.textContent=m(h)},()=>{if(G===g){g.anim=false;result()}})}
+function shareText(g){const t=sum(g.res);return`Full Extension ${g.prog.toUpperCase()} ${g.U?`unlimited, ${g.res.length} prompts`:g.mode==='day'?'lift '+(g.i+1):'practice'}\n${m(t)}${g.U?'':', '+verdict(t)}\n${g.res.length>35?'…':''}${g.res.slice(-35).map(r=>SQ[r.t]).join('')}${URL_?'\n'+URL_:''}`}
+function result(quick){const g=G,t=sum(g.res);G=null;if(quick){Z.lab=1;Z.x=-Math.round(VW*(VW>210?.12:.3));Z.f=.5}
+  const keep=`<div class="alt" style="position:absolute;font-size:clamp(90px,30vw,200px);color:var(--a);animation:slam .3s steps(6) both">${m(t)}</div>`;
+  paint(`<div style="position:relative">${keep.replace('top:76px','')}<div class="w endc"><div class="box"><h1>${g.U?`${g.res.length} prompt${g.res.length===1?'':'s'} up`:verdict(t)}</h1><p>${esc(g.title)}, ${g.prog.toUpperCase()}. ${g.res.filter(r=>r.t).length} of ${g.ps.length} answered.${g.U?` Best run ${m(S.un.best)}, best streak ${S.un.streak}.`:''}</p><div class="acts"><button class="go" id="sh">Copy result</button><button data-go="${g.U?'unlimited':g.mode==='day'?'unlimited':'again'}">${g.U?'Go again':g.mode==='day'?'Keep playing':'Another lift'}</button></div><p class="msg" id="sm" aria-live="polite" style="white-space:pre-line"></p></div></div></div>
+  <div class="panel"><div class="w list"><h2>What else counted</h2><ol>${g.ps.map((p,i)=>[p,i]).slice(-60).map(([p,i])=>{const r=g.res[i]||{t:0};return`<li><h3>${esc(p.q)}</h3>${p.tw?`<p class="tw">${esc(p.tw)}</p>`:''}<div class="meter"><i style="width:${PTS[r.t]}%;background:${TC[r.t]}"></i></div><p>${r.t?`${esc(r.a)}: ${TIER[r.t]}, +${PTS[r.t]}`:'No answer'}</p><small>${samples(p,g.teams).map(x=>`${TIER[x[0]]}: ${esc(x[1])}`).join('. ')}. ${count(p)} accepted answers.</small></li>`}).join('')}</ol></div></div>`);
+  $('#app .alt').style.top='6px';
+  $('#sh').onclick=async()=>{const s=shareText(g);try{await navigator.clipboard.writeText(s);$('#sm').textContent='Copied. Paste it in your team chat.'}catch{$('#sm').textContent=s}}}
+
+async function moreBank(U,now){if(U.busy||!U.todo.length||!now&&U.bank.length>300&&Math.random()<.6)return;U.busy=1;try{const f=U.todo.pop(),l=await load(f),d=Array.isArray(l[0])?l.flat():l;await fill(d,U.prog);addBank(U,d,!Array.isArray(l[0]))}catch{}U.busy=0}
+async function startUn(cat){const prog=S.prog,me=++tok;wait('Building questions…');try{const ix=await load(prog+'-index'),teams=await teamsOf(prog),U={cat,prog,bank:[],teams:[],has:new Set,seen:new Set(S.un?.seen||[]),todo:[],top:cat==='expert'?null:new Set(ix.top)};
+  const own=Object.entries(ix.pool).filter(([c])=>cat==='expert'?c==='expert':c!=='expert').flatMap(([c,x])=>Array.from({length:x.chunks},(_,i)=>[c,`${prog}-p-${c}-${i}`])),day=Array.from({length:Math.ceil(ix.days/ix.per)},(_,i)=>`${prog}-d${i}`).slice(0,cat==='expert'?0:99);
+  U.todo=shuffle([...own.filter(x=>cat==='mix'||x[0]===cat).map(x=>x[1]),...day]);
+  // a first helping: some held-back prompts, some daily ones to twist, and team records to cross
+  const first=[...shuffle(own.filter(x=>x[0]===(cat==='mix'?'tech':cat))).slice(0,1),...shuffle(own.filter(x=>x[0]==='winners'&&cat==='mix')).slice(0,1)].map(x=>x[1]);U.todo=U.todo.filter(f=>!first.includes(f));U.todo.push(...first);
+  for(let k=0;k<4&&U.todo.length;k++)await moreBank(U);for(let k=0;k<40&&U.todo.length&&!invent({...U,seen:new Set},teams);k++)await moreBank(U,1);
+  if(me!==tok)return;G={mode:'un',U,cat,prog,teams,ps:[],res:[],title:'Unlimited',st:0};begin()}catch(e){console.error(e);fail()}}
+async function unlimited(){calm();wait('Opening the hangar…');try{const ix=await load(S.prog+'-index');if(view!=='unlimited')return;const u=S.un;
+  paint(`<div class="w"><h1 class="ttl">Unlimited</h1></div><div class="panel"><div class="w list"><p>Questions are built while you play. Every one has an easy 10 or 20 in it; the height is in the answers nobody else gives. No end and no daily limit. Stop whenever you like and ride the lift you built.</p>${u?.n?`<div class="figs" style="margin-bottom:18px"><div><b>${u.best||0}</b>best m</div><div><b>${u.streak||0}</b>best streak</div><div><b>${u.n}</b>answered</div></div>`:''}<div class="packs"><button class="go" data-un="mix">Everything</button>${Object.keys(ix.pool).map(c=>`<button data-un="${c}">${CATS[c]}${c==='expert'?'<br><small>No easy points</small>':''}</button>`).join('')}</div></div></div>`)}catch{fail()}}
+async function practice(){calm();wait('Opening the parts bins…');try{const ix=await load(S.prog+'-index');if(view!=='practice')return;
+  paint(`<div class="w"><h1 class="ttl">Practice</h1></div><div class="panel"><div class="w list"><p>Seven prompts, same clock. None of these are booked for a coming daily.</p><div class="packs"><button class="go" data-cat="mix">Everything<br><small>${Object.entries(ix.pool).reduce((a,[c,x])=>a+(c==='expert'?0:x.n),0).toLocaleString('en-US')} prompts</small></button>${Object.entries(ix.pool).map(([c,x])=>`<button data-cat="${c}">${CATS[c]}<br><small>${x.n} prompts</small></button>`).join('')}</div></div></div>`)}catch{fail()}}
+function archive(){calm();const n=today();paint(`<div class="w"><h1 class="ttl">Past lifts</h1></div><div class="panel"><div class="w list">${n<1?'<p>The first lift is today’s. Missed days will collect here.</p>':''}<div class="grid">${Array.from({length:Math.max(1,Math.min(n+1,730))},(_,k)=>{const i=Math.max(0,n)-k,r=S.d[kd(i)];return`<button data-day="${i}" class="${r?.done?'d':''}">${dstr(i)}<br>${r?.done?m(sum(r.res)):k?'Play':'Today'}</button>`}).join('')}</div></div></div>`)}
+function record(){calm();const p=S.prog,e=Object.entries(S.d).filter(([k,v])=>k.startsWith(p)&&v.done).map(([k,v])=>[+k.slice(3),v]);let st=0,i=today();if(!S.d[kd(i)]?.on)i--;while(S.d[kd(i)]?.on){st++;i--}
+  const sc=e.map(x=>sum(x[1].res)),h=Array(7).fill(0);e.forEach(x=>x[1].res.forEach(r=>h[r.t]++));const mx=Math.max(1,...h);
+  paint(`<div class="w"><h1 class="ttl">${p.toUpperCase()} record</h1></div><div class="panel"><div class="w list">${e.length?`<div class="figs"><div><b>${e.length}</b>played</div><div><b>${st}</b>streak</div><div><b>${Math.max(...sc)}</b>best m</div><div><b>${Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)}</b>average</div></div><h2 style="margin-top:28px">Where your answers land</h2>${h.map((v,t)=>`<div class="hb"><span>${TIER[t]}</span><i style="width:${v/mx*100}%;background:${TC[t]}"></i><b>${v}</b></div>`).join('')}`:'<p>Nothing yet. Finish a daily lift and it shows up here.</p><button class="go" data-go="daily">Start today’s lift</button>'}</div></div>`)}
+
+/* ---------- Hot Battery ---------- */
+let B=null;
+function battery(){B=null;calm();const n=S.names||['',''];paint(`<div class="w"><h1 class="ttl">Hot Battery</h1></div><div class="panel"><div class="w list"><p>One phone, two to eight players. Everyone answers the same prompt in turn, no repeats. Each correct answer passes the battery and shortens the next turn. Run out of charge and you lose one of three cells. Last player with a cell wins.</p>
+  <div class="names" id="nm"></div><div class="acts"><button id="ad">Add player</button><button class="go" id="st">Start</button></div></div></div>`);
+  const d=()=>$('#nm').innerHTML=n.map((x,i)=>`<input id="pn-${i}" data-i="${i}" maxlength="14" placeholder="Player ${i+1}" aria-label="Player ${i+1} name" value="${esc(x)}">`).join('');d();
+  $('#nm').oninput=e=>{n[e.target.dataset.i]=e.target.value;S.names=n;save()};$('#ad').onclick=()=>{if(n.length<8){n.push('');S.names=n;save();d()}};
+  $('#st').onclick=async()=>{const b=B={pl:n.map((x,i)=>({n:x.trim()||'Player '+(i+1),c:3})),who:0,prog:S.prog};try{b.teams=await teamsOf(b.prog);b.q=await pool(b.prog,'mix',12,p=>count(p)>=24)}catch{return fail()}if(B===b){sfx.go();round()}}}
+function round(){if(!B.q.length)return more();B.p=B.q.pop();B.used=new Set;B.len=20;setLift([]);Z.ct='ground';
+  paint(`<div class="w play"><div class="box pb"><div class="pl" id="pl"></div><div class="bar" id="bb">${'<i></i>'.repeat(25)}</div><h1 id="bq">${esc(B.p.q)}</h1>${B.p.tw?`<p class="tw">${esc(B.p.tw)}</p>`:''}<form class="ans" id="bf"><input id="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Answer"><button class="go">Pass</button></form><p class="msg" id="bm"></p><button class="go" id="bg"></button></div></div>`);
+  who();$('#bf').hidden=true;$('#bg').textContent=B.pl[B.who].n+', start';$('#bg').onclick=()=>{$('#bg').hidden=true;$('#bf').hidden=false;$('#bi').focus({preventScroll:true});turn()};
+  $('#bf').onsubmit=e=>{e.preventDefault();const j=check(B.p,$('#bi').value,B.teams),no=t=>{$('#bm').textContent=t;sfx.no();if(!RM)Z.sh=3};if(!j.t)return no(j.no);if(B.used.has(j.key))return no(j.a+' is already used.');B.used.add(j.key);$('#bm').textContent=`${j.a}. Pass the phone.`;B.len=Math.max(7,B.len*.93);const h=Math.min(12,VH*.02);Z.st.push({t:j.t,h,l:''});if(Z.st.length>7)Z.st.shift();sfx.hit(1);if(!RM){Z.sh=4;burst(26,LX(),top(),[TC[j.t],'#fff'],80)}adv();turn();$('#bi').focus({preventScroll:true})}}
+async function more(){const b=B;try{b.q=await pool(b.prog,'mix',12,p=>count(p)>=24);if(!b.q.length)throw 0;if(B===b)round()}catch{fail()}}
+const alive=()=>B.pl.filter(p=>p.c>0);
+function adv(){do B.who=(B.who+1)%B.pl.length;while(!B.pl[B.who].c)}
+function who(){$('#pl').innerHTML=B.pl.map((p,i)=>`<span class="${p.c?i===B.who?'on':'':'out'}">${esc(p.n)} ${'▮'.repeat(p.c)}</span>`).join('')}
+function turn(){who();$('#bi').value='';const t0=Date.now(),b0=B;let ls=99;cancelAnimationFrame(raf);const f=()=>{const b=$('#bb');if(!b||B!==b0)return;const e=(Date.now()-t0)/1e3/B.len,n=Math.max(0,Math.ceil(25*(1-e)));if(n!==ls){ls=n;[...b.children].forEach((x,i)=>x.classList.toggle('f',i<n));b.classList.toggle('hot',n<=7);if(n<=7&&n)sfx.tick()}Z.ex=n<=7?3:0;if(e<1)return raf=requestAnimationFrame(f);
+  Z.ex=0;const p=B.pl[B.who];p.c--;const ex=samples(B.p,B.teams).map(x=>x[1]).join(', '),a=alive();$('#bi').blur();$('#bf').hidden=true;$('#bg').hidden=false;$('#bm').textContent=`${p.n} is out of charge and loses a cell. Also good: ${ex}.`;who();Z.st=[];sfx.miss();boomS(.7,.2);if(!RM){Z.sh=16;Z.fl=.8;Z.flc='#ff9a2e';burst(150,LX(),24,['#ff9a2e','#ffe14a','#ff4a4a','#fff','#5b6070'],150,50);Z.rg.push({x:LX(),y:20,r:4,v:210,l:.6,c:'#ffe14a'})}
+  if(a.length<2){$('#bq').textContent=a[0].n+' wins';$('#bg').textContent='Play again';$('#bg').onclick=battery}else{adv();$('#bg').textContent='Next prompt';$('#bg').onclick=round}};f()}
+
+/* ---------- routing ---------- */
+const V={home,unlimited,practice,archive,record,battery};
+const show=v=>{G=null;B=null;tok++;view=V[v]?v:'home';V[view]()};
+function go(v){if(v==='daily'){G=B=null;view='play';return startDay(today())}if(v==='again'){view='play';return startPractice(again)}const h=v==='home'?'':v;if(location.hash.slice(1)!==h){try{history.pushState(null,'',h?'#'+h:location.pathname+location.search)}catch{location.hash=h}}show(v)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='home')go('home');else if(b.id==='snd'){S.mute=!S.mute;snd();save();if(!S.mute)sfx.go()}else if(b.dataset.prog){if(b.dataset.prog===S.prog)return;setProg(b.dataset.prog);if(!RM){Z.fl=.8;Z.flc='#fff'}go(V[view]?view:'home')}else if(b.dataset.go)go(b.dataset.go);else if(b.dataset.un){view='play';startUn(b.dataset.un)}else if(b.dataset.cat){view='play';startPractice(b.dataset.cat)}else if(b.dataset.day){view='play';startDay(+b.dataset.day)}});
+const snd=()=>{const b=$('#snd');b.textContent=S.mute?'Sound off':'Sound on';b.setAttribute('aria-pressed',!S.mute)};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home';if(!G&&!B&&v!==view)show(v)});addEventListener('popstate',()=>show(location.hash.slice(1)||'home'));
+const boot=d=>{if(d?.d&&Object.keys(d.d).length>=Object.keys(S.d).length)S=Object.assign(S,d);snd();setProg(S.prog==='ftc'?'ftc':'frc');show(location.hash.slice(1)||'home');requestAnimationFrame(frame);save()};
+let up=0;const once=d=>{if(!up){up=1;boot(d)}};if(hot?.ready){hot.ready(once);setTimeout(once,800)}else once(hot?.data);
+}
+</script></body></html>

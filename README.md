@@ -78,3 +78,8 @@ Newsletter is a visible placeholder until a `newsletterEndpoint` is connected. E
 Includes keyboard navigation, reduced-motion CSS fallback, live form status, semantic sections, and responsive layouts. Run additional cross-browser and accessibility checks before launch.
 
 The separate Robot showcase section and the hero cube were both removed. Page layout is full-bleed — sections center their own content, so there are no letterbox bars on ultra-wide displays.
+
+## Full Extension (`/fullextension`)
+The daily FRC and FTC trivia game, at lambdarobotics.org/fullextension. `fullextension/index.html` is the whole game; `fullextension/data/` holds the answer lists, the daily schedule (`frc-d*.json`, `ftc-d*.json`, day 1 is 24 December 2026) and the team tables. The data is generated, so don't edit it by hand. Team records come from The Blue Alliance and FTCScout.
+
+`fullextension.lambdarobotics.org` forwards here through `vercel.json`. The subdomain also has to be added under Vercel > Project Settings > Domains, with an A record to 76.76.21.21 in the domain's DNS, the same as `scrimyard`.

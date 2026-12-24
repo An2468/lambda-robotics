@@ -6,6 +6,12 @@
       "has": [{ "type": "host", "value": "scrimyard.lambdarobotics.org" }],
       "destination": "https://lambdarobotics.org/scrimyard",
       "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "fullextension.lambdarobotics.org" }],
+      "destination": "https://lambdarobotics.org/fullextension",
+      "permanent": false
     }
   ]
 }
